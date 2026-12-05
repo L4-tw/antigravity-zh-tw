@@ -48,7 +48,7 @@ test('Part 30 helpers normalize model labels, detect superseded step errors, and
     'Gemini 4 Neon Extra High'
   );
   assert.equal(
-    cleanModelLabel('模型，当前：Gemini 4 Neon Extra High（智能体运行期间无法切换模型）'),
+    cleanModelLabel('模型，目前：Gemini 4 Neon Extra High（代理執行期間無法切換模型）'),
     'Gemini 4 Neon Extra High'
   );
   assert.equal(
@@ -85,7 +85,7 @@ test('getSelectedModelLabel prefers Antigravity 2.36.0+ data-model-label and fal
     innerText: 'Gemini 4 Neon',
     getAttribute(k) {
       if (k === 'data-model-label') return 'Gemini 4 Neon Extra High';
-      if (k === 'aria-label') return '模型，当前：Gemini 4 Neon Extra High（适用于 /btw 及本轮之后发送的消息）';
+      if (k === 'aria-label') return '模型，目前：Gemini 4 Neon Extra High（適用於 /btw 及本輪之後傳送的訊息）';
       return null;
     }
   };
@@ -136,7 +136,7 @@ test('Idle state stays steady blue even when fullyIdle is false after DONE turn'
   assert.equal(snap.visualState, 'idle');
   assert.equal(snap.isExecuting, false);
   assert.equal(snap.chipText, '');
-  assert.ok(snap.dotTitle.startsWith('会话状态：就绪'));
+  assert.ok(snap.dotTitle.startsWith('會話狀態：就緒'));
 });
 
 test('Active execution pulses blue during normal generation and compacting', () => {
@@ -148,8 +148,8 @@ test('Active execution pulses blue during normal generation and compacting', () 
     lastHb: NOW - 1000
   });
   assert.equal(runSnap.visualState, 'running');
-  assert.equal(runSnap.chipText, '新步执行中...');
-  assert.ok(runSnap.dotTitle.startsWith('会话状态：执行中'));
+  assert.equal(runSnap.chipText, '新步執行中...');
+  assert.ok(runSnap.dotTitle.startsWith('會話狀態：執行中'));
 
   const compactSnap = computeStatusSnapshot({
     now: NOW,
@@ -159,7 +159,7 @@ test('Active execution pulses blue during normal generation and compacting', () 
     lastHb: NOW - 1000
   });
   assert.equal(compactSnap.visualState, 'running');
-  assert.equal(compactSnap.chipText, '正在压缩...');
+  assert.equal(compactSnap.chipText, '正在壓縮...');
 });
 
 test('Waiting >= 60s transitions to amber slow pulse and notes model switch cold prefill', () => {
@@ -173,8 +173,8 @@ test('Waiting >= 60s transitions to amber slow pulse and notes model switch cold
   });
   assert.equal(snap.visualState, 'slow');
   assert.equal(snap.chipClass, 'is-slow');
-  assert.equal(snap.chipText, '压缩中 · 1m15s');
-  assert.ok(snap.noteHtml.includes('无法复用原 KV 缓存'));
+  assert.equal(snap.chipText, '壓縮中 · 1m15s');
+  assert.ok(snap.noteHtml.includes('無法複用原 KV 快取'));
   assert.ok(snap.noteHtml.includes('Gemini 4 Hydrogen (Extra High)'));
   assert.ok(snap.noteHtml.includes('Gemini 4 Carbon (Medium)'));
 
@@ -188,9 +188,9 @@ test('Waiting >= 60s transitions to amber slow pulse and notes model switch cold
     curModel: 'Gemini 4 Neon Extra High, Model cannot be changed while the agent is running'
   });
   assert.equal(sameModelSnap.visualState, 'slow');
-  assert.ok(!sameModelSnap.noteHtml.includes('模型已切换'), 'Extra High + running-state suffix must match as the same model');
+  assert.ok(!sameModelSnap.noteHtml.includes('模型已切換'), 'Extra High + running-state suffix must match as the same model');
   assert.ok(!sameModelSnap.noteHtml.includes('Model cannot be changed'), 'running-state suffix must never leak into tooltip');
-  assert.ok(sameModelSnap.noteHtml.includes('长上下文预填充或后端排队耗时较长'));
+  assert.ok(sameModelSnap.noteHtml.includes('長上下文預填充或後端排隊耗時較長'));
 });
 
 test('Model retry transitions to amber slow pulse with live countdown', () => {
@@ -213,7 +213,7 @@ test('Model retry transitions to amber slow pulse with live countdown', () => {
   });
   assert.equal(snap.visualState, 'slow');
   assert.equal(snap.isRetrying, true);
-  assert.equal(snap.chipText, '重试连接中 · 13s');
+  assert.equal(snap.chipText, '重試連線中 · 13s');
   assert.ok(snap.noteHtml.includes('Model unavailable'));
 });
 
@@ -225,12 +225,12 @@ test('Unconnected stream escalates blue (<3s) -> amber (3s-11s) -> red (>=12s)',
 
   const s5 = computeStatusSnapshot({ now: NOW, live, unconnSec: 5, lastHb: NOW });
   assert.equal(s5.visualState, 'slow');
-  assert.equal(s5.chipText, '重连中 · 5s');
+  assert.equal(s5.chipText, '重連中 · 5s');
 
   const s14 = computeStatusSnapshot({ now: NOW, live, unconnSec: 14, lastHb: NOW });
   assert.equal(s14.visualState, 'error');
   assert.equal(s14.chipClass, 'is-error');
-  assert.equal(s14.chipText, '未连接 · 14s');
+  assert.equal(s14.chipText, '未連線 · 14s');
 
   const homeSplash = computeStatusSnapshot({ now: NOW, live, hasConversation: false, unconnSec: 14, lastHb: NOW });
   assert.equal(homeSplash.visualState, 'idle');
@@ -240,7 +240,7 @@ test('Unconnected stream escalates blue (<3s) -> amber (3s-11s) -> red (>=12s)',
 test('Offline, real terminal error, and daemon timeout turn red while user cancellation stays idle', () => {
   const offline = computeStatusSnapshot({ now: NOW, navigatorOnline: false, lastHb: NOW });
   assert.equal(offline.visualState, 'error');
-  assert.equal(offline.chipText, '网络离线');
+  assert.equal(offline.chipText, '網路離線');
 
   const canceled = computeStatusSnapshot({
     now: NOW,
@@ -273,7 +273,7 @@ test('Offline, real terminal error, and daemon timeout turn red while user cance
     documentHidden: false
   });
   assert.equal(daemonDead.visualState, 'error');
-  assert.equal(daemonDead.chipText, '后台断连');
+  assert.equal(daemonDead.chipText, '背景斷連');
   assert.equal(fmtWaitDuration(65), '1m05s');
   assert.equal(isUserCancelError('Cancelled by user'), true);
 });

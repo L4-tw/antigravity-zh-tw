@@ -179,7 +179,7 @@ test('sanitizeConfigPatch validates whitelisted fields and preserves untouched c
   assert.equal(rejected.promptSuggestionModel, 'gemini-4-neon-xhigh');
 });
 
-test('openAllowlistedExternalLink only opens hardcoded github and feedback URLs', () => {
+test('openAllowlistedExternalLink only opens hardcoded github URL', () => {
   const calls = [];
   const fakeExec = (cmd, args) => calls.push({ cmd, args });
 
@@ -188,15 +188,15 @@ test('openAllowlistedExternalLink only opens hardcoded github and feedback URLs'
   assert.equal(gh.url, ALLOWED_EXTERNAL_LINKS.github);
   assert.deepEqual(calls[0], { cmd: 'open', args: [ALLOWED_EXTERNAL_LINKS.github] });
 
-  const fb = openAllowlistedExternalLink('feedback', { execFileFn: fakeExec, platform: 'win32' });
-  assert.equal(fb.ok, true);
-  assert.equal(fb.url, ALLOWED_EXTERNAL_LINKS.feedback);
+  const ghWin = openAllowlistedExternalLink('github', { execFileFn: fakeExec, platform: 'win32' });
+  assert.equal(ghWin.ok, true);
+  assert.equal(ghWin.url, ALLOWED_EXTERNAL_LINKS.github);
   assert.deepEqual(calls[1], {
     cmd: 'rundll32.exe',
-    args: ['url.dll,FileProtocolHandler', ALLOWED_EXTERNAL_LINKS.feedback]
+    args: ['url.dll,FileProtocolHandler', ALLOWED_EXTERNAL_LINKS.github]
   });
 
-  for (const bad of ['https://evil.example', 'toString', '__proto__', '']) {
+  for (const bad of ['feedback', 'https://evil.example', 'toString', '__proto__', '']) {
     const res = openAllowlistedExternalLink(bad, { execFileFn: fakeExec, platform: 'darwin' });
     assert.equal(res.ok, false);
   }
@@ -307,22 +307,22 @@ test('60-i18n-engine translates dynamic quota-exhausted banners while preserving
 
   assert.equal(
     textNodes[0].nodeValue,
-    '当前方案的基础配额将于 11/23/2026, 3:00:00 PM 刷新。如需立即继续使用该模型，请开启 AI 点数超额抵扣。'
+    '目前方案的基礎配額將於 11/23/2026, 3:00:00 PM 重新整理。如需立即繼續使用該模型，請開啟 AI 點數超額抵扣。'
   );
   assert.equal(
     textNodes[1].nodeValue,
-    '发送消息需要至少 50 AI 点数。如需立即继续使用 Gemini 4 Neon，请购买更多 AI 点数。当前方案的基础配额将于 23.11.2026, 15:00:00 刷新。'
+    '傳送訊息需要至少 50 AI 點數。如需立即繼續使用 Gemini 4 Neon，請購買更多 AI 點數。目前方案的基礎配額將於 23.11.2026, 15:00:00 重新整理。'
   );
   assert.equal(
     textNodes[2].nodeValue,
-    'Gemini 4 Neon 的配额将于 11/23/2026, 3:00:00 PM 重置。请切换至其他可用模型继续。'
+    'Gemini 4 Neon 的配額將於 11/23/2026, 3:00:00 PM 重置。請切換至其他可用模型繼續。'
   );
   assert.equal(
     textNodes[3].nodeValue,
-    '该模型的配额已用尽。请切换至其他可用模型继续。'
+    '該模型的配額已用盡。請切換至其他可用模型繼續。'
   );
-  assert.equal(textNodes[4].nodeValue, '请求过于频繁，请稍后再试！');
-  assert.equal(textNodes[5].nodeValue, '查看套餐');
+  assert.equal(textNodes[4].nodeValue, '請求過於頻繁，請稍後再試！');
+  assert.equal(textNodes[5].nodeValue, '檢視套餐');
 });
 
 test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking for Ns, Your plan, and running-state aria labels', () => {
@@ -466,31 +466,31 @@ test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking f
   vm.createContext(sandbox);
   vm.runInContext(`const __AG_BOOT_PAYLOAD__ = globalThis.__AG_BOOT_PAYLOAD__;\n${code}`, sandbox);
 
-  assert.equal(textNodes[0].nodeValue, '防止电脑休眠');
-  assert.equal(textNodes[1].nodeValue, '保持在系统菜单栏');
-  assert.equal(textNodes[2].nodeValue, '启用智能体系统通知');
-  assert.equal(textNodes[3].nodeValue, '启用 AI 点数超额抵扣');
-  assert.equal(textNodes[4].nodeValue, '默认打开链接方式');
-  assert.equal(textNodes[5].nodeValue, '删除所有远程智能体数据');
-  assert.equal(textNodes[6].nodeValue, '本机');
+  assert.equal(textNodes[0].nodeValue, '防止電腦休眠');
+  assert.equal(textNodes[1].nodeValue, '保持在系統選單欄');
+  assert.equal(textNodes[2].nodeValue, '啟用代理系統通知');
+  assert.equal(textNodes[3].nodeValue, '啟用 AI 點數超額抵扣');
+  assert.equal(textNodes[4].nodeValue, '預設開啟連結方式');
+  assert.equal(textNodes[5].nodeValue, '刪除所有遠端代理資料');
+  assert.equal(textNodes[6].nodeValue, '本機');
   assert.equal(textNodes[7].nodeValue, '正在思考 3s');
-  assert.equal(textNodes[8].nodeValue, '当前套餐：Google AI Ultra');
-  assert.equal(textNodes[9].nodeValue, '输入框');
-  assert.equal(textNodes[10].nodeValue, '选择在聊天输入框中发送消息的快捷键。');
+  assert.equal(textNodes[8].nodeValue, '目前套餐：Google AI Ultra');
+  assert.equal(textNodes[9].nodeValue, '輸入框');
+  assert.equal(textNodes[10].nodeValue, '選擇在聊天輸入框中傳送訊息的快速鍵。');
   assert.equal(textNodes[11].nodeValue, '引用');
   assert.equal(textNodes[12].nodeValue, 'Low');
   assert.equal(textNodes[13].nodeValue, 'Extra High');
 
   assert.equal(
     attrEls[0].getAttribute('aria-label'),
-    '模型，当前：Gemini 4 Neon Extra High（智能体运行期间无法切换模型）'
+    '模型，目前：Gemini 4 Neon Extra High（代理執行期間無法切換模型）'
   );
   assert.equal(
     attrEls[1].getAttribute('aria-label'),
-    '权限模式：全自动放行 (Turbo)（智能体运行期间无法更改权限）'
+    '許可權模式：全自動放行 (Turbo)（代理執行期間無法更改許可權）'
   );
-  assert.equal(attrEls[2].getAttribute('placeholder'), '搜索快捷键...');
-  assert.equal(attrEls[3].getAttribute('aria-label'), '智能体运行位置，当前：本机');
+  assert.equal(attrEls[2].getAttribute('placeholder'), '搜尋快速鍵...');
+  assert.equal(attrEls[3].getAttribute('aria-label'), '代理執行位置，目前：本機');
 
   // Verify Electron native right-click context menu (ogb/showContextMenu) translation & safe scoping
   const desc = vm.runInContext('Object.getOwnPropertyDescriptor(Array.prototype, "map")', sandbox);
@@ -559,31 +559,31 @@ test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking f
     sandbox
   );
 
-  assert.equal(nativeMenuResult[0].label, '重命名');
-  assert.equal(nativeMenuResult[1].label, '置顶');
+  assert.equal(nativeMenuResult[0].label, '重新命名');
+  assert.equal(nativeMenuResult[1].label, '釘選');
   assert.equal(nativeMenuResult[1].accelerator, 'Alt+Shift+P');
-  assert.equal(nativeMenuResult[2].label, '标为未读');
-  assert.equal(nativeMenuResult[4].label, '复制');
-  assert.equal(nativeMenuResult[4].submenu[0].label, '对话名称');
-  assert.equal(nativeMenuResult[4].submenu[1].label, '工作区名称');
+  assert.equal(nativeMenuResult[2].label, '標為未讀');
+  assert.equal(nativeMenuResult[4].label, '複製');
+  assert.equal(nativeMenuResult[4].submenu[0].label, '對話名稱');
+  assert.equal(nativeMenuResult[4].submenu[1].label, '工作區名稱');
   assert.equal(nativeMenuResult[5].label, '分屏');
   assert.equal(nativeMenuResult[5].submenu[0].label, '向右分屏');
   assert.equal(nativeMenuResult[5].submenu[1].label, '向下分屏');
-  assert.equal(nativeMenuResult[6].label, '移至项目');
+  assert.equal(nativeMenuResult[6].label, '移至專案');
   assert.equal(nativeMenuResult[6].submenu[0].label, 'Code', 'User project names must never be translated');
   assert.equal(nativeMenuResult[6].submenu[1].label, 'Active', 'User workspace names must never be translated');
-  assert.equal(nativeMenuResult[6].submenu[2].label, '新建项目...');
-  assert.equal(nativeMenuResult[6].submenu[3].label, '从项目移除');
-  assert.equal(nativeMenuResult[8].label, '归档');
-  assert.equal(nativeMenuResult[9].label, '删除');
-  assert.equal(nativeMenuResult[10].label, '右侧边栏（默认）');
+  assert.equal(nativeMenuResult[6].submenu[2].label, '新建專案...');
+  assert.equal(nativeMenuResult[6].submenu[3].label, '從專案移除');
+  assert.equal(nativeMenuResult[8].label, '封存');
+  assert.equal(nativeMenuResult[9].label, '刪除');
+  assert.equal(nativeMenuResult[10].label, '右側邊欄（預設）');
 
   // Verify branch/project pills, project headers, and project breadcrumbs preserve single-word names while translating built-ins
   assert.equal(textNodes[14].nodeValue, 'Active', 'Single-word Git branch name must not be mistranslated');
   assert.equal(textNodes[15].nodeValue, 'Commit', 'Single-word project name must not be mistranslated');
-  assert.equal(textNodes[16].nodeValue, '选择分支', 'Multi-word branch placeholder should still translate');
+  assert.equal(textNodes[16].nodeValue, '選擇分支', 'Multi-word branch placeholder should still translate');
   assert.equal(textNodes[17].nodeValue, 'Ready', 'Single-word sidebar project-header name must not be mistranslated');
-  assert.equal(textNodes[18].nodeValue, '独立会话', 'Built-in Standalone project-header must still translate');
+  assert.equal(textNodes[18].nodeValue, '獨立會話', 'Built-in Standalone project-header must still translate');
   assert.equal(textNodes[19].nodeValue, 'Share', 'Single-word project breadcrumb must not be mistranslated');
 
   // Verify patchedArrayMap fast-exits on class instances, frozen entries & custom Symbol.species non-Array results
@@ -661,7 +661,7 @@ test('updater validates semver/paths, verifies SHA-256, backs up core/, and pres
       targetDir: tmpDir,
       fetchJson: async (url) => {
         if (url.includes('manifest.json')) return remoteManifest;
-        return { tag_name: 'v1.2.2', html_url: 'https://github.com/nkjDSLcvanv/antigravity-codex-theme/releases/tag/v1.2.2' };
+        return { tag_name: 'v1.2.2', html_url: 'https://github.com/c112147133-sudo/antigravity-zh-tw/releases/tag/v1.2.2' };
       }
     });
     assert.equal(chk.ok, true);
@@ -710,7 +710,7 @@ test('updater validates semver/paths, verifies SHA-256, backs up core/, and pres
             files: { 'daemon.mjs': { sha256: oldHash, bytes: oldContent.length } }
           };
         }
-        return { tag_name: 'v1.2.2', html_url: 'https://github.com/nkjDSLcvanv/antigravity-codex-theme/releases/tag/v1.2.2' };
+        return { tag_name: 'v1.2.2', html_url: 'https://github.com/c112147133-sudo/antigravity-zh-tw/releases/tag/v1.2.2' };
       }
     });
     assert.equal(staleCdnChk.ok, true);
@@ -1593,8 +1593,8 @@ test('75-settings-ui never leaves empty status=error when hot-reloading mid-rech
   });
   hRecheck.mount('1.4.2-stable-cfg1', { coreHash: 'core-1', daemonBootId: 'boot-1', modules: { i18n: true } });
   // Also verify Zh bilingual symmetry for Model Quota labels
-  assert.match(hRecheck.getPaneHtml(), /模型额度（状态栏面板）/);
-  assert.match(hRecheck.getPaneHtml(), /模型额度（侧边栏）/);
+  assert.match(hRecheck.getPaneHtml(), /模型額度（狀態列面板）/);
+  assert.match(hRecheck.getPaneHtml(), /模型額度（側邊欄）/);
 
   hRecheck.clickInPane('#ag-s-check-update');
   assert.equal(hRecheck.sandbox.__ag_settings_update_cache.phase, 'checking');
@@ -1604,7 +1604,7 @@ test('75-settings-ui never leaves empty status=error when hot-reloading mid-rech
   hRecheck.mount('1.4.2-stable-cfg2', { coreHash: 'core-1', daemonBootId: 'boot-1', modules: { i18n: true } });
   assert.equal(hRecheck.sandbox.__ag_settings_update_cache.phase, 'idle');
   assert.equal(hRecheck.sandbox.__ag_settings_update_cache.status, 'idle');
-  assert.doesNotMatch(hRecheck.getPaneHtml(), /检查失败/);
+  assert.doesNotMatch(hRecheck.getPaneHtml(), /檢查失敗/);
   hRecheck.cleanup();
 
   // Case B: Sanitizer also recovers pre-existing corrupted { phase: 'checking', status: 'error', error: '' }
@@ -1678,15 +1678,15 @@ test('75-settings-ui groups settings by domain and hides dependent sub-options f
   });
   const html = h.getPaneHtml();
   const secPos = (title) => html.indexOf('<span class="ag-s-section-title">' + title + '</span>');
-  for (const heading of ['外观与语言', '额度与用量分析', '实时状态栏与统计', '效率增强', '版本与更新']) {
+  for (const heading of ['外觀與語言', '額度與用量分析', '即時狀態列與統計', '效率增強', '版本與更新']) {
     assert.ok(secPos(heading) > 0, 'Settings renders domain section: ' + heading);
   }
-  assert.ok(secPos('外观与语言') < secPos('额度与用量分析'));
-  assert.ok(secPos('额度与用量分析') < secPos('实时状态栏与统计'));
-  assert.ok(secPos('实时状态栏与统计') < secPos('效率增强'));
-  assert.ok(secPos('效率增强') < secPos('版本与更新'));
-  assert.match(html, /跟随 IDE 默认/, 'Font default label reflects theme:false');
-  assert.match(html, /开启后可配置密度、面板额度与 SSH/, 'Metrics OFF shows collapsed hint');
+  assert.ok(secPos('外觀與語言') < secPos('額度與用量分析'));
+  assert.ok(secPos('額度與用量分析') < secPos('即時狀態列與統計'));
+  assert.ok(secPos('即時狀態列與統計') < secPos('效率增強'));
+  assert.ok(secPos('效率增強') < secPos('版本與更新'));
+  assert.match(html, /跟隨 IDE 預設/, 'Font default label reflects theme:false');
+  assert.match(html, /開啟後可配置密度、面板額度與 SSH/, 'Metrics OFF shows collapsed hint');
   assert.match(html, /id="ag-s-sw-metrics"[\s\S]*?<div class="ag-s-sublist" hidden>/, 'Metrics dependent sub-options stay hidden when metrics is OFF');
   assert.match(html, /id="ag-s-fonts-toggle"[^>]*aria-expanded="false"/, 'Typography panel starts collapsed');
   h.clickInPane('#ag-s-fonts-toggle');

@@ -15,7 +15,7 @@
   },
   "contextLimit": "auto",
   "modules": {
-    "theme": true,
+    "theme": false,
     "i18n": true,
     "metrics": true,
     "quota": true,

@@ -38,10 +38,10 @@
   function formatUsageProjectLabel(projectId, isZh) {
     const raw = String(projectId || '').trim();
     if (!raw || raw === 'Unassigned' || raw === 'outside-of-project') {
-      return isZh ? '项目外' : 'Outside of Project';
+      return isZh ? '專案外' : 'Outside of Project';
     }
     if (raw === 'default-cli-project') {
-      return isZh ? 'CLI 项目' : 'CLI Project';
+      return isZh ? 'CLI 專案' : 'CLI Project';
     }
     return raw;
   }
@@ -67,7 +67,7 @@
 
   function createUsageAnalyticsPane({ root, request, isZhUi, openChat, sshHosts }) {
     const t = (en, zh) => isZhUi() ? zh : en;
-    const locale = () => isZhUi() ? 'zh-CN' : 'en-US';
+    const locale = () => isZhUi() ? 'zh-TW' : 'en-US';
     const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[c]);
@@ -127,12 +127,12 @@
     }
     function effortLabel(key) {
       const map = {
-        xhigh: t('Extra High', '极高'),
+        xhigh: t('Extra High', '極高'),
         high: t('High', '高'),
         medium: t('Medium', '中'),
         low: t('Low', '低'),
         minimal: t('Minimal', '最低'),
-        standard: t('Standard', '标准')
+        standard: t('Standard', '標準')
       };
       return Object.hasOwn(map, key) ? map[key] : key;
     }
@@ -141,13 +141,13 @@
       if (key === 'Unknown') return t('Unknown', '未知');
       if (groupKey === 'project') return projectLabel(key, store);
       if (groupKey === 'effort') return effortLabel(key);
-      if (groupKey === 'source') return key === 'subagent' ? t('Subagent', '子代理') : t('Main chat', '主对话');
+      if (groupKey === 'source') return key === 'subagent' ? t('Subagent', '子代理') : t('Main chat', '主對話');
       const tokMap = {
-        cacheRead: t('Cache read', '缓存读取'),
-        cacheWrite: t('Cache write', '缓存写入'),
-        inTok: t('Uncached input', '未缓存输入'),
-        respTok: t('Response', '回复输出'),
-        thinkTok: t('Thinking', '思考输出')
+        cacheRead: t('Cache read', '快取讀取'),
+        cacheWrite: t('Cache write', '快取寫入'),
+        inTok: t('Uncached input', '未快取輸入'),
+        respTok: t('Response', '回覆輸出'),
+        thinkTok: t('Thinking', '思考輸出')
       };
       if (groupKey === 'tokenType' && Object.hasOwn(tokMap, key)) return tokMap[key];
       return fallback || key;
@@ -212,7 +212,7 @@
     function filterBar(store) {
       const ranges = [
         ['today', t('Today', '今天')],
-        ['week', t('Week', '本周')],
+        ['week', t('Week', '本週')],
         ['month', t('Month', '本月')],
         ['24h', '24H'],
         ['7d', '7D'],
@@ -230,19 +230,19 @@
       }
       const hasAnyFilter = Boolean(state.filters.model || state.filters.project || state.filters.effort || state.filters.source || state.selectedDay || state.logChatId);
       const updated = result?.generatedAtMs ? new Date(result.generatedAtMs).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) : '';
-      return '<div class="ag-ua-filterbar"><div class="ag-ua-range-group" role="group" aria-label="' + t('Time range', '时间范围') + '">' +
+      return '<div class="ag-ua-filterbar"><div class="ag-ua-range-group" role="group" aria-label="' + t('Time range', '時間範圍') + '">' +
         ranges.map(([key, name]) => '<button type="button" data-ua-action="range" data-ua-value="' + key + '" aria-pressed="' + (state.range === key) + '">' + esc(name) + '</button>').join('') +
         '</div>' +
-        (sshHosts.length ? pillSelect('host', t('Host', '主机'), sshHosts, state.host, null, t('Local', '本机')) : '') +
+        (sshHosts.length ? pillSelect('host', t('Host', '主機'), sshHosts, state.host, null, t('Local', '本機')) : '') +
         pillSelect('filter-model', t('Model', '模型'), opts.models || [], state.filters.model) +
-        pillSelect('filter-project', t('Project', '项目'), opts.projects || [], state.filters.project, (id) => projectLabel(id, store)) +
-        pillSelect('filter-effort', t('Effort', '强度'), opts.efforts || [], state.filters.effort, effortLabel) +
-        pillSelect('filter-source', t('Source', '来源'), ['main', 'subagent'], state.filters.source, (k) => k === 'subagent' ? t('Subagent', '子代理') : t('Main', '主对话')) +
+        pillSelect('filter-project', t('Project', '專案'), opts.projects || [], state.filters.project, (id) => projectLabel(id, store)) +
+        pillSelect('filter-effort', t('Effort', '強度'), opts.efforts || [], state.filters.effort, effortLabel) +
+        pillSelect('filter-source', t('Source', '來源'), ['main', 'subagent'], state.filters.source, (k) => k === 'subagent' ? t('Subagent', '子代理') : t('Main', '主對話')) +
         (hasAnyFilter ? '<button type="button" class="ag-ua-pill-btn ag-ua-pill-btn--acc" data-ua-action="clear-filters">' + t('Reset ×', '重置 ×') + '</button>' : '') +
         '<div class="ag-ua-filter-r">' +
-        (updated ? '<span class="ag-ua-updated">' + t('Updated ', '更新于 ') + esc(updated) + '</span>' : '') +
+        (updated ? '<span class="ag-ua-updated">' + t('Updated ', '更新於 ') + esc(updated) + '</span>' : '') +
         '<button type="button" class="ag-ua-pill-btn" data-ua-action="refresh"' +
-        (updated ? ' title="' + esc(t('Updated ', '更新于 ') + updated) + '"' : '') + '>' + t('Refresh', '刷新') + '</button></div></div>';
+        (updated ? ' title="' + esc(t('Updated ', '更新於 ') + updated) + '"' : '') + '>' + t('Refresh', '重新整理') + '</button></div></div>';
     }
 
     function kpiRow(k) {
@@ -254,33 +254,33 @@
       const totalTok = num(k.totalTok);
       const inShare = totalTok > 0 ? usageAnalyticsShare(num(k.inTok) / totalTok * 100) : '0%';
       const inSub = totalTok > 0
-        ? t('Share of total ', '占总量 ') + inShare
-        : t('No input yet', '暂无输入');
+        ? t('Share of total ', '佔總量 ') + inShare
+        : t('No input yet', '尚無輸入');
       const cacheSub = num(k.cacheWrite) > 0
-        ? t('Write ', '写入 ') + compact(k.cacheWrite) + ' · ' + t('Eff ', '非缓存 ') + compact(k.effectiveTok)
-        : t('Non-cached ', '非缓存 ') + compact(k.effectiveTok);
-      const outSubFull = t('Think ', '思考 ') + intFmt(thinking) + t(' · Reply ', ' · 回复 ') + intFmt(resp);
+        ? t('Write ', '寫入 ') + compact(k.cacheWrite) + ' · ' + t('Eff ', '非快取 ') + compact(k.effectiveTok)
+        : t('Non-cached ', '非快取 ') + compact(k.effectiveTok);
+      const outSubFull = t('Think ', '思考 ') + intFmt(thinking) + t(' · Reply ', ' · 回覆 ') + intFmt(resp);
       const outSubShort = thinking > 0
         ? (isZhUi() ? '含思考 ' + compact(thinking) + ' (' + thinkPct + '%)' : 'Think ' + compact(thinking) + ' (' + thinkPct + '%)')
-        : (outTok > 0 ? t('Reply output only', '纯回复输出') : t('No output yet', '暂无输出'));
+        : (outTok > 0 ? t('Reply output only', '純回覆輸出') : t('No output yet', '尚無輸出'));
       return '<section class="ag-ua-kpi-row ag-ua-num">' +
-        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Total tokens', '总 Token') + '</span>' +
+        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Total tokens', '總 Token') + '</span>' +
           deltaHtml(k.totalTok, k.prevPeriodTotalTok) + '</div>' +
           '<div class="ag-ua-kpi-val">' + esc(compact(k.totalTok)) + '</div>' +
-          '<div class="ag-ua-kpi-sub">' + esc(intFmt(k.calls)) + t(' calls · ', ' 次 · ') + esc(intFmt(k.activeChats)) + t(' chats', ' 对话') + '</div></div>' +
-        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Input tokens', '输入 Token') + '</span>' +
+          '<div class="ag-ua-kpi-sub">' + esc(intFmt(k.calls)) + t(' calls · ', ' 次 · ') + esc(intFmt(k.activeChats)) + t(' chats', ' 對話') + '</div></div>' +
+        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Input tokens', '輸入 Token') + '</span>' +
           deltaHtml(k.inTok, k.prevPeriodInTok) + '</div>' +
           '<div class="ag-ua-kpi-val">' + esc(compact(k.inTok)) + '</div>' +
           '<div class="ag-ua-kpi-sub">' + esc(inSub) + '</div></div>' +
-        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Output tokens', '输出 Token') + '</span>' +
+        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Output tokens', '輸出 Token') + '</span>' +
           deltaHtml(k.outTok, k.prevPeriodOutTok) + '</div>' +
           '<div class="ag-ua-kpi-val">' + esc(compact(outTok)) + '</div>' +
           '<div class="ag-ua-kpi-sub" title="' + esc(outSubFull) + '">' + esc(outSubShort) + '</div></div>' +
-        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Cache read', '缓存 Token') + '</span>' +
+        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Cache read', '快取 Token') + '</span>' +
           deltaHtml(k.cacheRead, k.prevPeriodCacheRead) + '</div>' +
           '<div class="ag-ua-kpi-val">' + esc(compact(k.cacheRead)) + '</div>' +
           '<div class="ag-ua-kpi-sub">' + esc(cacheSub) + '</div></div>' +
-        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Cache hit rate', '缓存命中率') + '</span>' +
+        '<div class="ag-ua-card ag-ua-kpi-card"><div class="ag-ua-kpi-hd"><span>' + t('Cache hit rate', '快取命中率') + '</span>' +
           deltaHtml(k.cacheHitRate, k.prevPeriodCacheHitRate, true) + '</div>' +
           '<div class="ag-ua-kpi-val">' + esc(usageAnalyticsShare(hitPct)) + '</div>' +
           '<div class="ag-ua-kpi-sub">' + esc(intFmt(Math.round(num(k.avgTps)))) + ' tok/s · ' + t('TTFT ', '首字 ') + esc(exact(k.avgTtftSec)) + 's</div></div>' +
@@ -292,7 +292,7 @@
       const groups = Array.isArray(snap?.groups) ? snap.groups : [];
       if (!groups.length) {
         return '<section class="ag-ua-card ag-ua-quota-strip is-single"><span style="font-size:12px;color:var(--ag-ua-muted)">' +
-          t('Model quotas: waiting for quota data…', '模型配额：正在等候模型配额数据…') + '</span></section>';
+          t('Model quotas: waiting for quota data…', '模型配額：正在等候模型配額資料…') + '</span></section>';
       }
       const activeModel = snap?.activeModel || (typeof getSelectedModelLabel === 'function' ? getSelectedModelLabel() : '');
       const activeIdx = typeof matchActiveQuotaGroupIndex === 'function' ? matchActiveQuotaGroupIndex(groups, activeModel) : -1;
@@ -304,9 +304,9 @@
       return '<section class="ag-ua-card ag-ua-quota-strip' + (ordered.length === 1 ? ' is-single' : '') + '">' +
         ordered.map(({ g, active }) => {
           const title = typeof formatPoolTitle === 'function' ? formatPoolTitle(g.displayName || g.shortLabel, isZhUi()) : (g.displayName || g.shortLabel);
-          const windows = [['fiveHour', t('5-hour', '5 小时')], ['weekly', t('7-day', '7 天')]].filter(([k]) => g[k]);
+          const windows = [['fiveHour', t('5-hour', '5 小時')], ['weekly', t('7-day', '7 天')]].filter(([k]) => g[k]);
           return '<div class="ag-ua-q-col"><div class="ag-ua-q-title"><b>' + esc(title) + '</b><span>' +
-            (active ? '<i class="ag-ua-q-dot" aria-hidden="true"></i>' + t('Active', '当前使用') : t('Idle', '未在使用')) +
+            (active ? '<i class="ag-ua-q-dot" aria-hidden="true"></i>' + t('Active', '目前使用') : t('Idle', '未在使用')) +
             '</span></div><div class="ag-ua-q-wins">' +
             windows.map(([key, name]) => {
               const b = g[key];
@@ -314,11 +314,11 @@
               const disabled = Boolean(b.disabled);
               const lvl = disabled ? 'disabled' : pct <= 10 ? 'bad' : pct <= 30 ? 'warn' : 'good';
               const pctCls = disabled ? '' : pct <= 10 ? ' class="is-bad"' : pct <= 30 ? ' class="is-warn"' : '';
-              const label = disabled ? (isZhUi() ? name + ' (暂停)' : name + ' (Paused)') : name;
-              const tip = disabled ? ' title="' + esc(isZhUi() ? '周限额已耗尽，当前窗口暂不生效' : (b.disabledReason || 'Paused while weekly limit is reached')) + '"' : '';
+              const label = disabled ? (isZhUi() ? name + ' (暫停)' : name + ' (Paused)') : name;
+              const tip = disabled ? ' title="' + esc(isZhUi() ? '周限額已耗盡，目前視窗暫不生效' : (b.disabledReason || 'Paused while weekly limit is reached')) + '"' : '';
               let resetText = '—';
               if (typeof formatQuotaCountdownLabel === 'function') resetText = formatQuotaCountdownLabel(b, isZhUi()) || '—';
-              else if (typeof formatQuotaCountdown === 'function') resetText = pct >= 100 ? t('Full', '已满') : t('Resets in ', '距重置 ') + formatQuotaCountdown(b.resetMs, b.remainingFraction);
+              else if (typeof formatQuotaCountdown === 'function') resetText = pct >= 100 ? t('Full', '已滿') : t('Resets in ', '距重置 ') + formatQuotaCountdown(b.resetMs, b.remainingFraction);
               return '<div class="ag-ua-q-win' + (disabled ? ' is-disabled' : '') + '"' + tip + '>' +
                 '<div class="ag-ua-q-top"><span>' + esc(label) + '</span><b' + pctCls + '>' + pct + '%</b></div>' +
                 '<div class="ag-ua-q-bar"><i style="width:' + pct + '%" data-level="' + lvl + '"></i></div>' +
@@ -370,7 +370,7 @@
       const hasData = items.some((x) => x.totalTok > 0 || x.calls > 0);
       let svgHtml = '';
       if (!hasData) {
-        svgHtml = '<div class="ag-ua-empty">' + t('No usage in this period.', '此周期内暂无用量。') + '</div>';
+        svgHtml = '<div class="ag-ua-empty">' + t('No usage in this period.', '此週期內尚無用量。') + '</div>';
       } else {
         const W = 430, H = 168, padL = 44, padR = 8, padT = 10, padB = 22;
         const cw = W - padL - padR, ch = H - padT - padB;
@@ -408,11 +408,11 @@
             const active = isTps ? it.tps > 0 : it.calls > 0;
             const tip = isTps
               ? (it.tps > 0
-                ? it.label + ' · ' + t('Avg ', '均速 ') + intFmt(Math.round(it.tps)) + ' tok/s\n' + t('Out ', '输出 ') + compact(it.outTok) + ' · ' + intFmt(it.calls) + t(' calls', ' 次调用')
-                : it.label + ' · ' + t('No speed data', '无速度样本'))
+                ? it.label + ' · ' + t('Avg ', '均速 ') + intFmt(Math.round(it.tps)) + ' tok/s\n' + t('Out ', '輸出 ') + compact(it.outTok) + ' · ' + intFmt(it.calls) + t(' calls', ' 次呼叫')
+                : it.label + ' · ' + t('No speed data', '無速度樣本'))
               : (it.calls > 0
-                ? it.label + ' · ' + t('Cache hit ', '缓存命中 ') + usageAnalyticsShare(it.hit) + '\n' + intFmt(it.calls) + t(' calls', ' 次调用')
-                : it.label + ' · ' + t('No activity', '无调用'));
+                ? it.label + ' · ' + t('Cache hit ', '快取命中 ') + usageAnalyticsShare(it.hit) + '\n' + intFmt(it.calls) + t(' calls', ' 次呼叫')
+                : it.label + ' · ' + t('No activity', '無呼叫'));
             const py = padT + ch * (1 - Math.min(ceil, isTps ? it.tps : it.hit) / ceil);
             marks += '<g' + (it.day ? ' role="button" tabindex="0" data-ua-action="day" data-ua-value="' + esc(it.day) + '" aria-pressed="' + selected + '"' : ' tabindex="0"') +
               ' data-ua-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
@@ -434,8 +434,8 @@
             const cx = padL + st * (idx + 0.5);
             const selected = Boolean(it.day && state.selectedDay === it.day);
             const tip = metric === 'calls'
-              ? it.label + ' · ' + intFmt(it.calls) + t(' calls', ' 次调用')
-              : it.label + ' · ' + t('Total ', '总计 ') + compact(it.totalTok) + '\n' + t('Cache ', '缓存 ') + compact(it.cacheRead) + ' · ' + t('In ', '输入 ') + compact(it.inTok) + ' · ' + t('Out ', '输出 ') + compact(it.outTok);
+              ? it.label + ' · ' + intFmt(it.calls) + t(' calls', ' 次呼叫')
+              : it.label + ' · ' + t('Total ', '總計 ') + compact(it.totalTok) + '\n' + t('Cache ', '快取 ') + compact(it.cacheRead) + ' · ' + t('In ', '輸入 ') + compact(it.inTok) + ' · ' + t('Out ', '輸出 ') + compact(it.outTok);
             marks += '<g' + (it.day ? ' role="button" tabindex="0" data-ua-action="day" data-ua-value="' + esc(it.day) + '" aria-pressed="' + selected + '"' : ' tabindex="0"') +
               ' data-ua-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
               '<rect class="ag-ua-hit" fill="transparent" x="' + (cx - st / 2).toFixed(1) + '" y="' + padT + '" width="' + st.toFixed(1) + '" height="' + ch + '"/>';
@@ -475,17 +475,17 @@
             }
           });
         }
-        svgHtml = '<div class="ag-ua-chart-wrap"><svg class="ag-ua-chart" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + t('Usage trend', '用量趋势') + '">' + marks + '</svg></div>';
+        svgHtml = '<div class="ag-ua-chart-wrap"><svg class="ag-ua-chart" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="' + t('Usage trend', '用量趨勢') + '">' + marks + '</svg></div>';
       }
       return '<div class="ag-ua-card"><div class="ag-ua-ch"><div class="ag-ua-ch-l">' + iconSvg('trend') +
-        '<h4>' + (isHourly ? t('Hourly trend', '小时趋势') : t('Daily trend', '每日趋势')) + '</h4>' +
+        '<h4>' + (isHourly ? t('Hourly trend', '小時趨勢') : t('Daily trend', '每日趨勢')) + '</h4>' +
         (metric === 'tok'
-          ? '<div class="ag-ua-ch-legend"><span><i style="background:var(--ag-ua-bar-out)"></i>' + t('Out', '输出') +
-            '</span><span><i style="background:var(--ag-ua-bar-in)"></i>' + t('In', '输入') +
-            '</span><span><i style="background:var(--ag-ua-bar-cache)"></i>' + t('Cache', '缓存') + '</span></div>'
+          ? '<div class="ag-ua-ch-legend"><span><i style="background:var(--ag-ua-bar-out)"></i>' + t('Out', '輸出') +
+            '</span><span><i style="background:var(--ag-ua-bar-in)"></i>' + t('In', '輸入') +
+            '</span><span><i style="background:var(--ag-ua-bar-cache)"></i>' + t('Cache', '快取') + '</span></div>'
           : '') +
         '</div><div class="ag-ua-seg">' +
-        [['tok', 'Token'], ['calls', t('Calls', '调用')], ['hit', t('Hit %', '命中率')], ['tps', t('Speed', '速度')]].map(([k, lbl]) =>
+        [['tok', 'Token'], ['calls', t('Calls', '呼叫')], ['hit', t('Hit %', '命中率')], ['tps', t('Speed', '速度')]].map(([k, lbl]) =>
           '<button type="button" data-ua-action="trend-metric" data-ua-value="' + k + '" aria-pressed="' + (metric === k) + '">' + esc(lbl) + '</button>'
         ).join('') + '</div></div>' + svgHtml + '</div>';
     }
@@ -499,7 +499,7 @@
       let body = '';
       if (mode === 'hourly') {
         const matrix = hm?.hourly || Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => ({ tok: 0, calls: 0 })));
-        const dayNames = isZhUi() ? ['周日', '周一', '周二', '周三', '周四', '周五', '周六'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const dayNames = isZhUi() ? ['週日', '週一', '週二', '週三', '週四', '週五', '週六'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         let maxTok = 0, totalCalls = 0;
         const hourTotals = new Array(24).fill(0);
         for (let d = 0; d < 7; d++) {
@@ -527,15 +527,15 @@
             const cell = matrix[d]?.[h] || { tok: 0, calls: 0 };
             const lv = heatLevel(cell.tok, maxTok);
             const tip = dayNames[d] + ' ' + String(h).padStart(2, '0') + ':00 · ' +
-              (cell.calls ? compact(cell.tok) + ' Token · ' + intFmt(cell.calls) + t(' calls', ' 次调用') : t('No activity', '无活动'));
+              (cell.calls ? compact(cell.tok) + ' Token · ' + intFmt(cell.calls) + t(' calls', ' 次呼叫') : t('No activity', '無活動'));
             cells += '<button type="button" class="ag-ua-hm7-cell" data-lv="' + lv + '" data-ua-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '"></button>';
           }
         }
         const hrs = '<div></div>' + Array.from({ length: 24 }, (_, h) => '<div>' + (h % 3 === 0 ? String(h).padStart(2, '0') : '') + '</div>').join('');
         body = '<div class="ag-ua-hm-body"><div class="ag-ua-hm7-grid ag-ua-num">' + cells + '</div>' +
           '<div class="ag-ua-hm7-hrs ag-ua-num">' + hrs + '</div></div>' +
-          '<div class="ag-ua-hm-foot ag-ua-num"><span>' + t('Peak ', '高峰时段 ') + '<b>' + peakRange + '</b> · ' +
-          intFmt(totalCalls) + t(' calls', ' 次调用') + '</span>' + scaleHtml + '</div>';
+          '<div class="ag-ua-hm-foot ag-ua-num"><span>' + t('Peak ', '高峰時段 ') + '<b>' + peakRange + '</b> · ' +
+          intFmt(totalCalls) + t(' calls', ' 次呼叫') + '</span>' + scaleHtml + '</div>';
       } else {
         const cal = hm?.calendar || { days: [], activeDays: 0, currentStreak: 0 };
         const dayMap = new Map((cal.days || []).map((d) => [d.date, d]));
@@ -570,7 +570,7 @@
             const c = grid[r][w];
             if (c.fut) cells += '<div></div>';
             else {
-              const tip = prettyDay(c.key) + ' · ' + (c.calls ? compact(c.tok) + ' Token · ' + intFmt(c.calls) + t(' calls', ' 次调用') : t('No activity', '无活动'));
+              const tip = prettyDay(c.key) + ' · ' + (c.calls ? compact(c.tok) + ' Token · ' + intFmt(c.calls) + t(' calls', ' 次呼叫') : t('No activity', '無活動'));
               cells += '<button type="button" class="ag-ua-hmcal-cell" data-lv="' + c.lv + '" data-ua-action="day" data-ua-value="' + esc(c.key) +
                 '" aria-pressed="' + (state.selectedDay === c.key) + '" data-ua-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '"></button>';
             }
@@ -578,14 +578,14 @@
         }
         body = '<div class="ag-ua-hm-body"><div class="ag-ua-hmcal-months ag-ua-num"><div></div>' + months.map((m) => '<div>' + esc(m) + '</div>').join('') + '</div>' +
           '<div class="ag-ua-hmcal-grid">' + cells + '</div></div>' +
-          '<div class="ag-ua-hm-foot ag-ua-num"><span>' + t('26w active ', '近 26 周活跃 ') + '<b>' + intFmt(cal.activeDays) + t('d', ' 天') + '</b> · ' +
-          t('Streak ', '连续 ') + '<b>' + intFmt(cal.currentStreak) + t('d', ' 天') + '</b></span>' + scaleHtml + '</div>';
+          '<div class="ag-ua-hm-foot ag-ua-num"><span>' + t('26w active ', '近 26 周活躍 ') + '<b>' + intFmt(cal.activeDays) + t('d', ' 天') + '</b> · ' +
+          t('Streak ', '連續 ') + '<b>' + intFmt(cal.currentStreak) + t('d', ' 天') + '</b></span>' + scaleHtml + '</div>';
       }
       return '<div class="ag-ua-card"><div class="ag-ua-ch"><div class="ag-ua-ch-l">' + iconSvg('cal') +
-        '<h4>' + (mode === 'hourly' ? t('Hourly activity', '分时活跃') : t('Calendar activity', '日历活跃')) + '</h4></div>' +
+        '<h4>' + (mode === 'hourly' ? t('Hourly activity', '分時活躍') : t('Calendar activity', '日曆活躍')) + '</h4></div>' +
         '<div class="ag-ua-seg">' +
-        '<button type="button" data-ua-action="hm-mode" data-ua-value="hourly" aria-pressed="' + (mode === 'hourly') + '">' + t('Hourly', '分时') + '</button>' +
-        '<button type="button" data-ua-action="hm-mode" data-ua-value="calendar" aria-pressed="' + (mode === 'calendar') + '">' + t('Calendar', '日历') + '</button>' +
+        '<button type="button" data-ua-action="hm-mode" data-ua-value="hourly" aria-pressed="' + (mode === 'hourly') + '">' + t('Hourly', '分時') + '</button>' +
+        '<button type="button" data-ua-action="hm-mode" data-ua-value="calendar" aria-pressed="' + (mode === 'calendar') + '">' + t('Calendar', '日曆') + '</button>' +
         '</div></div>' + body + '</div>';
     }
 
@@ -633,15 +633,15 @@
         }
         return '<div class="ag-ua-d-row">' + inner + '</div>';
       }).join('');
-      const centerSub = isSourceMode ? t('Calls', '请求') : (useCalls ? t('Calls', '调用') : 'Token');
-      const altBtnLabel = groupKey === 'tokenType' ? t('Source', '来源') : t('Calls', '调用');
+      const centerSub = isSourceMode ? t('Calls', '請求') : (useCalls ? t('Calls', '呼叫') : 'Token');
+      const altBtnLabel = groupKey === 'tokenType' ? t('Source', '來源') : t('Calls', '呼叫');
       return '<div class="ag-ua-card"><div class="ag-ua-ch"><div class="ag-ua-ch-l">' + iconSvg(iconName) + '<h4>' + esc(title) + '</h4></div>' +
         '<div class="ag-ua-seg">' +
         '<button type="button" data-ua-action="donut-mode" data-ua-value="' + groupKey + ':tok" aria-pressed="' + (mode === 'tok') + '">Token</button>' +
         '<button type="button" data-ua-action="donut-mode" data-ua-value="' + groupKey + ':calls" aria-pressed="' + (mode === 'calls') + '">' + esc(altBtnLabel) + '</button>' +
         '</div></div>' +
         (!items.length
-          ? '<div class="ag-ua-empty">' + t('No data in this period.', '此周期内暂无数据。') + '</div>'
+          ? '<div class="ag-ua-empty">' + t('No data in this period.', '此週期內尚無資料。') + '</div>'
           : '<div class="ag-ua-donut-body ag-ua-num"><div class="ag-ua-donut-ring"><svg width="92" height="92" viewBox="0 0 92 92" style="display:block">' +
             '<circle cx="46" cy="46" r="35" fill="none" stroke="var(--ag-ua-sub)" stroke-width="10"/>' + circles +
             '</svg><div class="ag-ua-donut-mid"><span>' + esc(centerSub) + '</span><strong>' + esc(compact(total)) + '</strong></div></div>' +
@@ -656,33 +656,33 @@
       const ctxPct = Math.min(100, num(item.ctxPct));
       return '<div class="ag-ua-log-detail ag-ua-num">' +
         (isErr
-          ? '<div class="ag-ua-err-note"><strong>ERROR ' + esc(item.errCode || '') + '</strong><span class="ag-ua-mono">' + esc(item.errMsg || t('Request failed', '请求失败')) + '</span></div>'
+          ? '<div class="ag-ua-err-note"><strong>ERROR ' + esc(item.errCode || '') + '</strong><span class="ag-ua-mono">' + esc(item.errMsg || t('Request failed', '請求失敗')) + '</span></div>'
           : '') +
         '<div class="ag-ua-detail-grid">' +
-          '<div><div class="ag-ua-ld-k">' + t('Latency split (total ', '延迟拆分（总计 ') + esc(exact(dur)) + 's' + t(')', '）') + '</div>' +
+          '<div><div class="ag-ua-ld-k">' + t('Latency split (total ', '延遲拆分（總計 ') + esc(exact(dur)) + 's' + t(')', '）') + '</div>' +
             '<div class="ag-ua-ld-v">' + t('TTFT ', '首字 ') + esc(exact(item.ttft)) + 's · ' + t('Stream ', '流式 ') + esc(exact(item.stream)) + 's</div>' +
             '<div class="ag-ua-wf-mini" aria-hidden="true">' +
             (isErr
               ? '<i style="width:100%;background:var(--ag-ua-bad)"></i>'
               : '<i style="width:' + ttftPct.toFixed(1) + '%;background:var(--ag-ua-d3)"></i><i style="width:' + (100 - ttftPct).toFixed(1) + '%;background:var(--ag-ua-d1)"></i>') +
             '</div></div>' +
-          '<div><div class="ag-ua-ld-k">' + t('Output split', '输出拆分') + '</div>' +
-            '<div class="ag-ua-ld-v">' + (isErr ? t('No output', '无输出') : t('Think ', '思考 ') + esc(intFmt(item.thinkTok)) + t(' · Reply ', ' · 回复 ') + esc(intFmt(item.respTok))) + '</div>' +
-            '<div class="ag-ua-ld-sub">' + (num(item.tps) > 0 ? t('Stream speed ', '流式速度 ') + esc(exact(item.tps)) + ' tok/s' : (isErr ? t('Request incomplete', '请求未完成') : '—')) + '</div></div>' +
-          '<div><div class="ag-ua-ld-k">' + (num(item.cacheWrite) > 0 ? t('Cache write & context', '缓存写入与上下文') : t('Context window', '上下文占用')) + '</div>' +
+          '<div><div class="ag-ua-ld-k">' + t('Output split', '輸出拆分') + '</div>' +
+            '<div class="ag-ua-ld-v">' + (isErr ? t('No output', '無輸出') : t('Think ', '思考 ') + esc(intFmt(item.thinkTok)) + t(' · Reply ', ' · 回覆 ') + esc(intFmt(item.respTok))) + '</div>' +
+            '<div class="ag-ua-ld-sub">' + (num(item.tps) > 0 ? t('Stream speed ', '流式速度 ') + esc(exact(item.tps)) + ' tok/s' : (isErr ? t('Request incomplete', '請求未完成') : '—')) + '</div></div>' +
+          '<div><div class="ag-ua-ld-k">' + (num(item.cacheWrite) > 0 ? t('Cache write & context', '快取寫入與上下文') : t('Context window', '上下文佔用')) + '</div>' +
             '<div class="ag-ua-ld-v">' + (num(item.cacheWrite) > 0
-              ? t('Write ', '写入 ') + esc(intFmt(item.cacheWrite)) + ' · ' + t('Context ', '上下文 ') + esc(usageAnalyticsShare(ctxPct))
+              ? t('Write ', '寫入 ') + esc(intFmt(item.cacheWrite)) + ' · ' + t('Context ', '上下文 ') + esc(usageAnalyticsShare(ctxPct))
               : esc(usageAnalyticsShare(ctxPct))) + '</div>' +
             '<div class="ag-ua-ld-sub">' + esc(intFmt(item.ctx)) + ' / ' + esc(intFmt(item.maxCtx)) + '</div></div>' +
-          '<div><div class="ag-ua-ld-k">' + t('Origin & step', '归属与步骤') + '</div>' +
-            '<div class="ag-ua-ld-v">' + (item.isSubagent ? t('Subagent call', '子代理调用') : t('Main chat call', '主对话调用')) + ' · #' + esc(item.step) + '</div>' +
+          '<div><div class="ag-ua-ld-k">' + t('Origin & step', '歸屬與步驟') + '</div>' +
+            '<div class="ag-ua-ld-v">' + (item.isSubagent ? t('Subagent call', '子代理呼叫') : t('Main chat call', '主對話呼叫')) + ' · #' + esc(item.step) + '</div>' +
             '<div class="ag-ua-ld-sub ag-ua-ellipsis" title="' + esc(chatTitle) + '">' + esc(chatTitle) + '</div></div>' +
         '</div>' +
-        '<div class="ag-ua-detail-foot"><span>' + t('Project: ', '项目：') + esc(wsLabel) + ' · ' + t('Effort: ', '推理强度：') + esc(effortLabel(item.effort)) + '</span>' +
+        '<div class="ag-ua-detail-foot"><span>' + t('Project: ', '專案：') + esc(wsLabel) + ' · ' + t('Effort: ', '推理強度：') + esc(effortLabel(item.effort)) + '</span>' +
           '<span class="ag-ua-detail-acts">' +
           '<button type="button" class="is-acc" data-ua-action="filter-chat" data-ua-value="' + esc(item.chatId) + '">' +
-            (state.logChatId === item.chatId ? t('Show all chats', '查看全部对话') : t('Only this chat', '只看此对话请求')) + '</button>' +
-          (state.host ? '' : '<button type="button" data-ua-action="open" data-ua-value="' + esc(item.chatId) + '">' + t('Open chat →', '打开对话 →') + '</button>') +
+            (state.logChatId === item.chatId ? t('Show all chats', '檢視全部對話') : t('Only this chat', '只看此對話請求')) + '</button>' +
+          (state.host ? '' : '<button type="button" data-ua-action="open" data-ua-value="' + esc(item.chatId) + '">' + t('Open chat →', '開啟對話 →') + '</button>') +
           '</span></div></div>';
     }
 
@@ -698,12 +698,12 @@
       const startIdx = logs.totalMatched > 0 ? (logs.page - 1) * logs.pageSize + 1 : 0;
       const endIdx = Math.min(logs.totalMatched, logs.page * logs.pageSize);
       const placeholder = state.host
-        ? t('Filter by chat ID, model, project or error code…', '筛选对话 ID、模型、项目或错误码…')
-        : t('Filter by chat, model, project or error…', '筛选对话、模型、项目或报错…');
+        ? t('Filter by chat ID, model, project or error code…', '篩選對話 ID、模型、專案或錯誤碼…')
+        : t('Filter by chat, model, project or error…', '篩選對話、模型、專案或錯誤…');
       const rows = logs.items.map((item) => {
         const info = state.host
-          ? { title: t('Chat ', '对话 ') + item.chatId.slice(0, 8), workspace: '' }
-          : usageAnalyticsChatInfo({ id: item.chatId, projectId: item.projectId, fallbackTitle: item.fallbackTitle }, store, t('Untitled chat', '未命名对话'), isZhUi());
+          ? { title: t('Chat ', '對話 ') + item.chatId.slice(0, 8), workspace: '' }
+          : usageAnalyticsChatInfo({ id: item.chatId, projectId: item.projectId, fallbackTitle: item.fallbackTitle }, store, t('Untitled chat', '未命名對話'), isZhUi());
         const ws = info.workspace || projectLabel(item.projectId, store);
         const projChat = ws ? ws + ' · ' + info.title : info.title;
         const isErr = Boolean(item.errCode || item.errMsg);
@@ -727,68 +727,68 @@
 
       const pageItems = buildPageList(logs.page, logs.totalPages);
       const pageSizes = [10, 20, 50, 100];
-      const pageButtons = '<div class="ag-ua-pg-list" role="navigation" aria-label="' + t('Pagination', '分页') + '">' +
-        '<button type="button" class="ag-ua-pg-btn" data-ua-action="log-page" data-ua-value="' + Math.max(1, logs.page - 1) + '" aria-label="' + t('Previous page', '上一页') + '"' + (logs.page <= 1 ? ' disabled' : '') + '>‹</button>' +
+      const pageButtons = '<div class="ag-ua-pg-list" role="navigation" aria-label="' + t('Pagination', '分頁') + '">' +
+        '<button type="button" class="ag-ua-pg-btn" data-ua-action="log-page" data-ua-value="' + Math.max(1, logs.page - 1) + '" aria-label="' + t('Previous page', '上一頁') + '"' + (logs.page <= 1 ? ' disabled' : '') + '>‹</button>' +
         pageItems.map((p) => p === '…'
           ? '<span class="ag-ua-pg-dots" aria-hidden="true">···</span>'
           : '<button type="button" class="ag-ua-pg-btn" data-ua-action="log-page" data-ua-value="' + p + '"' + (p === logs.page ? ' aria-current="page"' : '') + '>' + p + '</button>'
         ).join('') +
-        '<button type="button" class="ag-ua-pg-btn" data-ua-action="log-page" data-ua-value="' + Math.min(logs.totalPages, logs.page + 1) + '" aria-label="' + t('Next page', '下一页') + '"' + (logs.page >= logs.totalPages ? ' disabled' : '') + '>›</button></div>';
-      const sizeSelect = '<label class="ag-ua-pg-size"><select data-ua-control="log-page-size" aria-label="' + t('Rows per page', '每页条数') + '">' +
-        pageSizes.map((sz) => '<option value="' + sz + '"' + (sz === logs.pageSize ? ' selected' : '') + '>' + sz + t(' / page', ' 条/页') + '</option>').join('') +
+        '<button type="button" class="ag-ua-pg-btn" data-ua-action="log-page" data-ua-value="' + Math.min(logs.totalPages, logs.page + 1) + '" aria-label="' + t('Next page', '下一頁') + '"' + (logs.page >= logs.totalPages ? ' disabled' : '') + '>›</button></div>';
+      const sizeSelect = '<label class="ag-ua-pg-size"><select data-ua-control="log-page-size" aria-label="' + t('Rows per page', '每頁條數') + '">' +
+        pageSizes.map((sz) => '<option value="' + sz + '"' + (sz === logs.pageSize ? ' selected' : '') + '>' + sz + t(' / page', ' 條/頁') + '</option>').join('') +
         '</select><span class="ag-ua-chev" aria-hidden="true">⌄</span></label>';
       const jumpBox = logs.totalPages > 7
-        ? '<label class="ag-ua-pg-jump"><span>' + t('Go to', '跳至') + '</span><input type="number" min="1" max="' + logs.totalPages + '" data-ua-control="log-jump" aria-label="' + t('Jump to page', '跳转页码') + '" placeholder="' + logs.page + '"><span>' + t('', '页') + '</span></label>'
+        ? '<label class="ag-ua-pg-jump"><span>' + t('Go to', '跳至') + '</span><input type="number" min="1" max="' + logs.totalPages + '" data-ua-control="log-jump" aria-label="' + t('Jump to page', '跳轉頁碼') + '" placeholder="' + logs.page + '"><span>' + t('', '頁') + '</span></label>'
         : '';
 
-      return '<section><div class="ag-ua-log-hd"><div class="ag-ua-log-hd-l"><h4>' + t('Request logs', '详细记录') + '</h4>' +
+      return '<section><div class="ag-ua-log-hd"><div class="ag-ua-log-hd-l"><h4>' + t('Request logs', '詳細記錄') + '</h4>' +
         '<input type="search" class="ag-ua-log-search" data-ua-control="log-search" value="' + esc(state.logSearch) + '" placeholder="' + esc(placeholder) + '" aria-label="' + esc(placeholder) + '">' +
         '<div class="ag-ua-seg">' +
           '<button type="button" data-ua-action="log-filter" data-ua-value="all" aria-pressed="' + (state.logFilter === 'all') + '">' + t('All', '全部') + '</button>' +
-          '<button type="button" data-ua-action="log-filter" data-ua-value="error" aria-pressed="' + (state.logFilter === 'error') + '">' + t('Errors ', '仅异常 ') + intFmt(logs.errorCount) + '</button>' +
-          '<button type="button" data-ua-action="log-filter" data-ua-value="slow" aria-pressed="' + (state.logFilter === 'slow') + '">' + t('Slow', '慢请求') + (logs.slowCount ? ' ' + intFmt(logs.slowCount) : '') + '</button>' +
+          '<button type="button" data-ua-action="log-filter" data-ua-value="error" aria-pressed="' + (state.logFilter === 'error') + '">' + t('Errors ', '僅異常 ') + intFmt(logs.errorCount) + '</button>' +
+          '<button type="button" data-ua-action="log-filter" data-ua-value="slow" aria-pressed="' + (state.logFilter === 'slow') + '">' + t('Slow', '慢請求') + (logs.slowCount ? ' ' + intFmt(logs.slowCount) : '') + '</button>' +
         '</div>' +
         (state.selectedDay ? '<button type="button" class="ag-ua-pill-btn ag-ua-pill-btn--acc" data-ua-action="day" data-ua-value="' + esc(state.selectedDay) + '">' + esc(prettyDay(state.selectedDay)) + t(' ×', ' ×') + '</button>' : '') +
-        (state.logChatId ? '<button type="button" class="ag-ua-pill-btn ag-ua-pill-btn--acc" data-ua-action="filter-chat" data-ua-value="' + esc(state.logChatId) + '">' + t('Single chat ×', '单对话筛选 ×') + '</button>' : '') +
+        (state.logChatId ? '<button type="button" class="ag-ua-pill-btn ag-ua-pill-btn--acc" data-ua-action="filter-chat" data-ua-value="' + esc(state.logChatId) + '">' + t('Single chat ×', '單對話篩選 ×') + '</button>' : '') +
         '</div><span class="ag-ua-num" style="font-size:12px;color:var(--ag-ua-muted)">' +
-        (logs.totalMatched ? t('Showing ', '显示 ') + startIdx + '–' + endIdx + t(' of ', ' 条，共 ') + intFmt(logs.totalMatched) + t(' requests', ' 条') : t('0 requests', '共 0 条')) +
+        (logs.totalMatched ? t('Showing ', '顯示 ') + startIdx + '–' + endIdx + t(' of ', ' 筆，共 ') + intFmt(logs.totalMatched) + t(' requests', ' 筆') : t('0 requests', '共 0 筆')) +
         '</span></div>' +
-        '<div class="ag-ua-log-hint">' + t('Click any row to inspect latency split, thinking/reply output and raw errors', '点击任意行可查看单次请求的延迟拆分、思考/回复输出与原始报错') + '</div>' +
+        '<div class="ag-ua-log-hint">' + t('Click any row to inspect latency split, thinking/reply output and raw errors', '點選任意列可檢視單次請求的延遲拆分、思考/回覆輸出與原始錯誤') + '</div>' +
         '<div class="ag-ua-card ag-ua-log-card"><div class="ag-ua-log-cols">' +
-          '<span>' + t('Time ↓', '时间 ↓') + '</span><span>' + t('Model', '模型') + '</span><span>' + t('Project / Chat', '项目 / 对话') + '</span>' +
-          '<span class="r">' + t('Input', '输入 TOKEN') + '</span><span class="r">' + t('Output', '输出 TOKEN') + '</span><span class="r">' + t('Cache', '缓存 TOKEN') + '</span>' +
-          '<span class="r">' + t('Hit %', '命中率') + '</span><span class="r">' + t('Latency', '耗时 / 状态') + '</span>' +
+          '<span>' + t('Time ↓', '時間 ↓') + '</span><span>' + t('Model', '模型') + '</span><span>' + t('Project / Chat', '專案 / 對話') + '</span>' +
+          '<span class="r">' + t('Input', '輸入 TOKEN') + '</span><span class="r">' + t('Output', '輸出 TOKEN') + '</span><span class="r">' + t('Cache', '快取 TOKEN') + '</span>' +
+          '<span class="r">' + t('Hit %', '命中率') + '</span><span class="r">' + t('Latency', '耗時 / 狀態') + '</span>' +
         '</div>' +
-        (rows || '<div class="ag-ua-empty">' + t('No matching requests.', '没有匹配的请求记录。') + '</div>') +
-        '<div class="ag-ua-log-pager ag-ua-num"><span>' + t('Page ', '第 ') + logs.page + ' / ' + logs.totalPages + t('', ' 页') + '</span>' +
+        (rows || '<div class="ag-ua-empty">' + t('No matching requests.', '沒有匹配的請求記錄。') + '</div>') +
+        '<div class="ag-ua-log-pager ag-ua-num"><span>' + t('Page ', '第 ') + logs.page + ' / ' + logs.totalPages + t('', ' 頁') + '</span>' +
           '<div class="ag-ua-pager-ctrl">' + pageButtons + sizeSelect + jumpBox + '</div></div></div></section>';
     }
 
     function notice() {
       if (loading && !result) {
         return '<div class="ag-ua-notice ag-ua-skeleton" role="status">' +
-          (state.host ? t('Reading usage from ', '正在读取远程用量 · ') + esc(state.host) + '…'
-            : t('Building local usage index… First scan may take a few seconds on large histories.', '正在构建本地用量索引… 历史对话较多时首次扫描可能需要几秒钟。')) + '</div>';
+          (state.host ? t('Reading usage from ', '正在讀取遠端用量 · ') + esc(state.host) + '…'
+            : t('Building local usage index… First scan may take a few seconds on large histories.', '正在構建本機用量索引… 歷史對話較多時首次掃描可能需要幾秒鐘。')) + '</div>';
       }
       if (!loading && !result?.ok) {
         return '<div class="ag-ua-notice" role="status">' +
-          (state.host ? t('Could not read usage from ', '暂时无法读取远程用量 · ') + esc(state.host) +
-            t('. Check the SSH connection and refresh.', '。请检查 SSH 连接后刷新。')
-            : t('Local usage could not be read. Try refreshing.', '暂时无法读取本地用量，请刷新重试。')) + '</div>';
+          (state.host ? t('Could not read usage from ', '暫時無法讀取遠端用量 · ') + esc(state.host) +
+            t('. Check the SSH connection and refresh.', '。請檢查 SSH 連線後重新整理。')
+            : t('Local usage could not be read. Try refreshing.', '暫時無法讀取本機用量，請重新整理重試。')) + '</div>';
       }
       if (result && result.sqliteAvailable === false) {
         return '<div class="ag-ua-notice" role="status">' +
           t('Local analytics needs Node.js 22.13 or later. Live model quotas above remain available.',
-            '本地分析需要 Node.js 22.13 或更高版本。上方实时模型配额仍可正常查看。') + '</div>';
+            '本機分析需要 Node.js 22.13 或更高版本。上方即時模型配額仍可正常檢視。') + '</div>';
       }
       const ss = result?.scanStats;
       if (ss && ss.totalDbs > 0 && ss.failedDbs >= ss.totalDbs) {
         return '<div class="ag-ua-notice" role="status">' +
           (state.host
             ? t('Remote conversation databases could not be parsed (' + ss.failedDbs + '/' + ss.totalDbs + '). Try refreshing.',
-              '未能解析远程会话数据库（' + ss.failedDbs + '/' + ss.totalDbs + '），请稍后刷新重试。')
+              '未能解析遠端會話資料庫（' + ss.failedDbs + '/' + ss.totalDbs + '），請稍後重新整理重試。')
             : t('Local conversation databases could not be parsed (' + ss.failedDbs + '/' + ss.totalDbs + '). Antigravity may have updated its schema or locked the files — try refreshing.',
-              '未能解析本地会话数据库（' + ss.failedDbs + '/' + ss.totalDbs + '），可能是 Antigravity 更新了数据结构或文件正被占用，请稍后刷新重试。')) + '</div>';
+              '未能解析本機會話資料庫（' + ss.failedDbs + '/' + ss.totalDbs + '），可能是 Antigravity 更新了資料結構或檔案正被佔用，請稍後重新整理重試。')) + '</div>';
       }
       return '';
     }
@@ -798,7 +798,7 @@
       if (!ss || !ss.failedDbs || ss.failedDbs >= ss.totalDbs) return '';
       return '<div class="ag-ua-notice" role="status">' +
         t('Skipped ' + ss.failedDbs + ' of ' + ss.totalDbs + (state.host ? ' remote' : ' local') + ' databases (locked or unrecognized schema).',
-          '已跳过 ' + ss.failedDbs + ' / ' + ss.totalDbs + ' 个无法读取或结构不兼容的' + (state.host ? '远程' : '本地') + '会话库。') + '</div>';
+          '已跳過 ' + ss.failedDbs + ' / ' + ss.totalDbs + ' 個無法讀取或結構不相容的' + (state.host ? '遠端' : '本機') + '會話庫。') + '</div>';
     }
 
     let tooltip = null, tooltipTarget = null;
@@ -911,12 +911,12 @@
           quota +
           '<div class="ag-ua-grid-2">' + trendCard() + heatmapCard() + '</div>' +
           '<div class="ag-ua-grid-2">' +
-            donutCard('model', t('Models', '模型分布'), 'cpu', store) +
-            donutCard('project', t('Projects', '项目分布'), 'folder', store) +
+            donutCard('model', t('Models', '模型分佈'), 'cpu', store) +
+            donutCard('project', t('Projects', '專案分佈'), 'folder', store) +
           '</div>' +
           '<div class="ag-ua-grid-2">' +
-            donutCard('effort', t('Reasoning effort', '推理强度分布'), 'sliders', store) +
-            donutCard('tokenType', t('Token breakdown', 'Token 构成'), 'layers', store) +
+            donutCard('effort', t('Reasoning effort', '推理強度分佈'), 'sliders', store) +
+            donutCard('tokenType', t('Token breakdown', 'Token 構成'), 'layers', store) +
           '</div>' +
           logsSection(store);
       root.innerHTML = '<div class="ag-ua-layout">' + filterBar(store) + mainBody + '</div>';
@@ -1205,7 +1205,7 @@
     }
 
     function closeSettings() {
-      const close = modal?.querySelector('button[data-testid*="close" i], button[aria-label^="Close" i], button[aria-label^="关闭"]');
+      const close = modal?.querySelector('button[data-testid*="close" i], button[aria-label^="Close" i], button[aria-label^="關閉"]');
       if (close) close.click();
       else if (modal) modal.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
     }
@@ -1287,7 +1287,7 @@
       nav.id = 'ag-analytics-nav-btn';
       nav.setAttribute('data-testid', 'settings-nav-item-UsageAnalytics');
       nav.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 13h12M4 10V7m4 3V3m4 7V5"/></svg><span>' +
-        (MODULES.i18n ? '用量与分析' : 'Usage &amp; Analytics') + '</span>';
+        (MODULES.i18n ? '用量與分析' : 'Usage &amp; Analytics') + '</span>';
       group.insertBefore(nav, wrap?.nextSibling || null);
       root = document.createElement('div');
       root.id = 'ag-analytics-pane';

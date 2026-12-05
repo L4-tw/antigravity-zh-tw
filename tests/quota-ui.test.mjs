@@ -303,13 +303,13 @@ test('formatQuotaCountdown and formatQuotaResetDetail format 4:43, 0:09, 4d, and
   assert.equal(h.formatQuotaCountdown(baseNow + 5 * 3600000, 1, baseNow), '—');
   assert.equal(h.formatQuotaCountdown(null, 0.5, baseNow), '—');
 
-  assert.equal(h.formatQuotaResetDetail(baseNow + (4 * 60 + 43) * 60000, 0.9, true, baseNow), '4 小时 43 分后');
+  assert.equal(h.formatQuotaResetDetail(baseNow + (4 * 60 + 43) * 60000, 0.9, true, baseNow), '4 小時 43 分後');
   assert.equal(h.formatQuotaResetDetail(baseNow + (4 * 60 + 43) * 60000, 0.9, false, baseNow), 'in 4h 43m');
   assert.equal(h.formatQuotaResetDetail(baseNow + 5 * 3600000, 1, true, baseNow), '—');
 
   // Next Monday 08:00 (4 days after Thursday 08:00)
   const monReset = baseNow + 4 * 24 * 3600000;
-  assert.equal(h.formatQuotaResetDetail(monReset, 0.51, true, baseNow), '周一 08:00');
+  assert.equal(h.formatQuotaResetDetail(monReset, 0.51, true, baseNow), '週一 08:00');
   assert.equal(h.formatQuotaResetDetail(monReset, 0.51, false, baseNow), 'Mon 08:00');
 });
 
@@ -355,10 +355,10 @@ test('classifyQuotaLevel, computeQuotaSegments, computeQuotaDotLevels, and norma
   assert.equal(h.formatQuotaModelShort('Orchestrator (Neon)'), 'Orch·Neon');
   assert.equal(h.formatQuotaModelShort('Orchestrator'), 'Orchestrator');
   const baseNow = new Date(2026, 10, 26, 8, 0, 0).getTime(); // Thu Nov 26 2026 08:00 local
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 283 * 60000, remainingFraction: 0.9 }, true, baseNow), '4:43 后重置');
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow), '周一 08:00 重置');
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow, true), '周一 08:00');
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 3600000, remainingFraction: 1 }, true, baseNow), '满额');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 283 * 60000, remainingFraction: 0.9 }, true, baseNow), '4:43 後重置');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow), '週一 08:00 重置');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow, true), '週一 08:00');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 3600000, remainingFraction: 1 }, true, baseNow), '滿額');
   assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 283 * 60000, remainingFraction: 0.9 }, false, baseNow), 'resets 4:43');
   assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, false, baseNow, true), 'Mon 08:00');
 
@@ -546,7 +546,7 @@ test('Assembled quota runtime mounts before settings-button, paints cache + refr
   assert.equal(quotaEl.nextElementSibling, settingsBtn, '#ag-quota must sit right before settings-button');
   assert.ok(quotaEl.innerHTML.includes('Gemini'), 'Secondary pool mini row should show Gemini when Claude is active');
   assert.ok(quotaEl.innerHTML.includes('>5h<') && quotaEl.innerHTML.includes('>7d<'), 'Windows must be labelled 5h / 7d');
-  assert.ok(quotaEl.innerHTML.includes('当前') && quotaEl.innerHTML.includes('Opus 5.5'), 'Active pool header shows badge and model');
+  assert.ok(quotaEl.innerHTML.includes('目前') && quotaEl.innerHTML.includes('Opus 5.5'), 'Active pool header shows badge and model');
   assert.ok(quotaEl.innerHTML.includes('90<small>%</small>'), 'Active pool shows exact percentage');
   assert.equal(quotaEl.getAttribute('data-ostyle'), 'lines');
   const foot = metricsTt.querySelector('.ag-quota-tt');
@@ -769,7 +769,7 @@ test('Quota freshness: startup live refresh, passive native tap, window.focus wa
   assert.deepEqual(fetchCalls, [false, true], 'Startup paints stale cache then pulls live quota immediately');
   assert.ok(quotaEl.innerHTML.includes('98<small>%</small>'), 'DOM should immediately show fresh 98% instead of stale 71%');
 
-  // Passive tap: native "查看用量" calls fakeService.retrieveUserQuotaSummary(true) -> sidebar & footer sync immediately
+  // Passive tap: native "檢視用量" calls fakeService.retrieveUserQuotaSummary(true) -> sidebar & footer sync immediately
   nextLiveRes = makeQuotaResponse(0.84, 0.96, fakeNow + 3 * 3600000, fakeNow + 6 * 86400000);
   await fakeService.retrieveUserQuotaSummary(true);
   await new Promise((r) => setImmediate(r));
@@ -1186,11 +1186,11 @@ test('Quota-C: formatQuotaCountdownLabel respects compact for <24h and 35-quota.
   const under24h = { resetMs: baseNow + (14 * 60 + 30) * 60000, remainingFraction: 0.72 };
 
   // Non-compact (<24h) preserved verbatim
-  assert.equal(h.formatQuotaCountdownLabel(under24h, true, baseNow, false), '14:30 后重置');
+  assert.equal(h.formatQuotaCountdownLabel(under24h, true, baseNow, false), '14:30 後重置');
   assert.equal(h.formatQuotaCountdownLabel(under24h, false, baseNow, false), 'resets 14:30');
 
   // Compact (<24h) emits concise width-safe countdown
-  assert.equal(h.formatQuotaCountdownLabel(under24h, true, baseNow, true), '14:30 后');
+  assert.equal(h.formatQuotaCountdownLabel(under24h, true, baseNow, true), '14:30 後');
   assert.equal(h.formatQuotaCountdownLabel(under24h, false, baseNow, true), '14:30');
 
   // CSS assertions: flexible 4th grid column + ellipsis truncation on crow/orow reset time
@@ -1321,16 +1321,16 @@ test('Quota-C: formatQuotaCountdownLabel respects compact for <24h and 35-quota.
     'Idle pool header must remain distinct as Gemini'
   );
   assert.ok(
-    quotaEl.innerHTML.includes('<em>14:30 后</em>'),
-    'Compact style must render concise <24h reset label without 后重置 overflow'
+    quotaEl.innerHTML.includes('<em>14:30 後</em>'),
+    'Compact style must render concise <24h reset label without 後重置 overflow'
   );
   assert.ok(
-    quotaEl.innerHTML.includes('<em>4:43 后</em>'),
+    quotaEl.innerHTML.includes('<em>4:43 後</em>'),
     'Rows other-pool style must render concise <24h reset label'
   );
   assert.ok(
-    !quotaEl.innerHTML.includes('后重置'),
-    'Compact and rows styles must not emit verbose 后重置 text'
+    !quotaEl.innerHTML.includes('後重置'),
+    'Compact and rows styles must not emit verbose 後重置 text'
   );
 
   for (const fn of sandbox.__ag_cleanup_fns) fn();
@@ -1349,7 +1349,7 @@ test('mountQuotaUi renders paused disabled 5h bucket dimmed alongside exhausted 
   const body = new FakeElement('BODY');
   body._isRoot = true;
   const sidebar = new FakeElement('DIV');
-  const settingsBtn = new FakeElement('BUTTON', { 'data-testid': 'settings-button', textContent: '系统设置' });
+  const settingsBtn = new FakeElement('BUTTON', { 'data-testid': 'settings-button', textContent: '系統設定' });
   sidebar.appendChild(settingsBtn);
   body.appendChild(sidebar);
 
@@ -1513,7 +1513,7 @@ test('sidebar #ag-quota climbs out of Windows horizontal WSL settings row and st
   const sidebar = new FakeElement('DIV', { className: 'h-full w-full flex flex-col pb-2 bg-sidebar' });
   const footer = new FakeElement('DIV', { className: 'flex flex-col gap-px pt-2 px-2' });
   const wslRow = new FakeElement('DIV', { className: 'flex items-center min-w-0' });
-  const settingsBtn = new FakeElement('BUTTON', { 'data-testid': 'settings-button', textContent: '系统设置' });
+  const settingsBtn = new FakeElement('BUTTON', { 'data-testid': 'settings-button', textContent: '系統設定' });
   const wslLabel = new FakeElement('SPAN', { 'data-testid': 'sidebar-wsl-label', textContent: 'WSL: Ubuntu' });
   wslRow.appendChild(settingsBtn);
   wslRow.appendChild(wslLabel);

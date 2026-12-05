@@ -130,13 +130,13 @@
     const projectId = String(summary.trajectoryMetadata?.projectId || '').trim();
     if (projectId) {
       if (projectId === 'outside-of-project') {
-        return isZh ? '项目外' : 'Outside of Project';
+        return isZh ? '專案外' : 'Outside of Project';
       }
       if (projectNameMap && typeof projectNameMap === 'object' && projectNameMap[projectId]) {
         return String(projectNameMap[projectId]).trim();
       }
       if (projectId === 'default-cli-project') {
-        return isZh ? 'CLI 项目' : 'CLI Project';
+        return isZh ? 'CLI 專案' : 'CLI Project';
       }
       if (!/^[0-9a-f-]{36}$/i.test(projectId)) {
         return projectId;
@@ -188,7 +188,7 @@
     if (relativeDay === 'yesterday') return isZh ? '昨天' : 'Yesterday';
     if (relativeDay === 'earlier') return isZh ? '更早' : 'Earlier';
     try {
-      const locale = isZh ? 'zh-CN' : 'en-US';
+      const locale = isZh ? 'zh-TW' : 'en-US';
       return new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(new Date(dayStartMs));
     } catch {
       const zhDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
@@ -579,30 +579,30 @@
       function getStrings() {
         if (isZhUi()) {
           return {
-            activityView: '活动视图',
-            turnOffActivityView: '关闭活动视图',
-            priority: '优先',
-            pinned: '已置顶',
-            optionsLabel: '活动视图选项',
-            showSection: '显示',
-            restoreDefaults: '恢复默认',
-            showPriority: '优先分组',
-            unreadOnly: '仅显示未读',
-            showPinned: '已置顶',
-            showScheduled: '定时任务',
-            markAllRead: '全部标为已读',
-            clearReadChats: '清除已读对话',
-            emptyPriority: '暂无需要关注的对话',
-            emptyAll: '暂无符合条件的对话',
-            showMore: '显示更多',
-            markAsRead: '标为已读',
-            markAsUnread: '标为未读',
-            workingTip: '运行中',
-            taskRunningTip: '后台任务运行中',
-            waitingTip: '等待处理',
-            errorTip: '执行失败',
-            unreadTipLabel: '已完成 · 未读',
-            untitled: '未命名对话'
+            activityView: '活動檢視',
+            turnOffActivityView: '關閉活動檢視',
+            priority: '優先',
+            pinned: '已釘選',
+            optionsLabel: '活動檢視選項',
+            showSection: '顯示',
+            restoreDefaults: '恢復預設',
+            showPriority: '優先分組',
+            unreadOnly: '僅顯示未讀',
+            showPinned: '已釘選',
+            showScheduled: '定時任務',
+            markAllRead: '全部標為已讀',
+            clearReadChats: '清除已讀對話',
+            emptyPriority: '尚無需要關注的對話',
+            emptyAll: '尚無符合條件的對話',
+            showMore: '顯示更多',
+            markAsRead: '標為已讀',
+            markAsUnread: '標為未讀',
+            workingTip: '執行中',
+            taskRunningTip: '背景任務執行中',
+            waitingTip: '等待處理',
+            errorTip: '執行失敗',
+            unreadTipLabel: '已完成 · 未讀',
+            untitled: '未命名對話'
           };
         }
         return {
@@ -899,7 +899,7 @@
           fallbackList.push({
             id: cid,
             title: title || strings.untitled,
-            workspaceLabel: isZh ? '项目外' : 'Outside of Project',
+            workspaceLabel: isZh ? '專案外' : 'Outside of Project',
             previewText: previewRec ? previewRec.text : '',
             hasWaiting: false,
             waitingCount: 0,
@@ -1183,7 +1183,7 @@
           '" data-av-mod-sec="' +
           Math.floor(modSec) +
           '"><span>' +
-          escHtml(isZhUi() ? '打开对话' : 'Open') +
+          escHtml(isZhUi() ? '開啟對話' : 'Open') +
           '</span></button>' +
           (!isActiveCard
             ? '<button type="button" class="ag-av-menu-item" role="menuitem" data-av-act="ctx-toggle-unread" data-av-cid="' +
@@ -1200,12 +1200,12 @@
           '<button type="button" class="ag-av-menu-item" role="menuitem" data-av-act="ctx-copy-title" data-av-copy="' +
           escHtml(titleText) +
           '"><span>' +
-          escHtml(isZhUi() ? '复制对话名称' : 'Copy Conversation Name') +
+          escHtml(isZhUi() ? '複製對話名稱' : 'Copy Conversation Name') +
           '</span></button>' +
           '<button type="button" class="ag-av-menu-item" role="menuitem" data-av-act="ctx-copy-id" data-av-copy="' +
           escHtml(cid) +
           '"><span>' +
-          escHtml(isZhUi() ? '复制对话 ID' : 'Copy Conversation ID') +
+          escHtml(isZhUi() ? '複製對話 ID' : 'Copy Conversation ID') +
           '</span></button>';
         menu.hidden = false;
         try {
@@ -2015,7 +2015,7 @@
               const tip =
                 cnt > 0
                   ? isZh
-                    ? `${cnt} 个后台任务运行中`
+                    ? `${cnt} 個背景任務執行中`
                     : `${cnt} ${cnt === 1 ? 'task' : 'tasks'} running`
                   : s.taskRunningTip;
               return (
@@ -2063,7 +2063,7 @@
             : '<div class="ag-av-fallback">' +
               SVG_FOLDER +
               '<span class="ag-av-fallback-label">' +
-              escHtml(it.workspaceLabel || (isZh ? '项目外' : 'Outside of Project')) +
+              escHtml(it.workspaceLabel || (isZh ? '專案外' : 'Outside of Project')) +
               '</span></div>';
 
           return (

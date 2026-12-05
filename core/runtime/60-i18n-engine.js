@@ -2,7 +2,7 @@
  * Part 60: DOM Localization Engine (WeakMap-backed safe text & attribute translator)
  */
   // ============================================================================
-  // 4. 高性能界面汉化引擎（无原型词典 + WeakMap O(1) 隔离缓存 + 单遍扫描 + 首字符分流）
+  // 4. 高效能介面漢化引擎（無原型詞典 + WeakMap O(1) 隔離快取 + 單遍掃描 + 首字元分流）
   // ============================================================================
   if (window.__ag_i18n_observer) {
     try {
@@ -110,7 +110,7 @@
     const immutableTextExclCache = new WeakMap();
     const immutableContainerExclCache = new WeakMap();
 
-    // 预编译模块级正则常量，消除热路径重复编译与二次匹配
+    // 預編譯模組級正則常量，消除熱路徑重複編譯與二次匹配
     const RE_HAS_CJK = /[\u4e00-\u9fa5]/;
     const RE_PURE_ALPHA = /^\s*[a-zA-Z]+\s*$/;
     const RE_HAS_ALPHA = /[a-zA-Z]/;
@@ -119,21 +119,21 @@
       s: '秒',
       sec: '秒',
       secs: '秒',
-      m: '分钟',
-      min: '分钟',
-      mins: '分钟',
-      h: '小时',
-      hr: '小时',
-      hrs: '小时',
+      m: '分鐘',
+      min: '分鐘',
+      mins: '分鐘',
+      h: '小時',
+      hr: '小時',
+      hrs: '小時',
       d: '天',
       w: '周',
-      mo: '个月',
+      mo: '個月',
       y: '年',
       yr: '年',
       yrs: '年'
     };
-    const UNIT_MAP_SHORT = { s: '秒', m: '分钟', h: '小时', d: '天', w: '周', mo: '个月', y: '年', yr: '年' };
-    const NAMED_PERIOD_MAP = { weekly: '每周', daily: '每日', monthly: '每月' };
+    const UNIT_MAP_SHORT = { s: '秒', m: '分鐘', h: '小時', d: '天', w: '周', mo: '個月', y: '年', yr: '年' };
+    const NAMED_PERIOD_MAP = { weekly: '每週', daily: '每日', monthly: '每月' };
     const MONTH_SHORT_MAP = {
       jan: 1,
       feb: 2,
@@ -148,7 +148,7 @@
       nov: 11,
       dec: 12
     };
-    // 客户端 main.js ($Q 权限编辑器) 在 onBlur 中硬编码判断 relatedTarget.getAttribute("aria-label") === "Cancel"
+    // 用戶端 main.js ($Q 許可權編輯器) 在 onBlur 中硬編碼判斷 relatedTarget.getAttribute("aria-label") === "Cancel"
     const SKIP_ARIA_LABEL_VALUES = new Set(['Cancel']);
 
     const RE_PCT_LEFT = /^(\d+(?:\.\d+)?)%\s*left$/i;
@@ -219,25 +219,25 @@
       /^(Explored(?:\s+(?:\d+\s+)?(?:files?|artifacts?)(?:\s+and\s+(?:\d+\s+)?(?:files?|artifacts?))?)?|Ran\s+(?:\d+\s+)?commands?|Edited(?:\s+(?:\d+\s+)?(?:files?|artifacts?)(?:\s+and\s+(?:\d+\s+)?(?:files?|artifacts?))?)?)(?:,\s*(explored(?:\s+(?:\d+\s+)?(?:files?|artifacts?)(?:\s+and\s+(?:\d+\s+)?(?:files?|artifacts?))?)?|ran\s+(?:\d+\s+)?commands?|edited(?:\s+(?:\d+\s+)?(?:files?|artifacts?)(?:\s+and\s+(?:\d+\s+)?(?:files?|artifacts?))?)?))*$/i;
     const EPHEMERAL_CLAUSE_MAP = {
       explored: '已探索',
-      'explored file': '已探索文件',
-      'explored files': '已探索文件',
+      'explored file': '已探索檔案',
+      'explored files': '已探索檔案',
       'explored artifact': '已探索交付工件',
       'explored artifacts': '已探索交付工件',
-      'explored file and artifact': '已探索文件与交付工件',
-      'explored files and artifact': '已探索文件与交付工件',
-      'explored file and artifacts': '已探索文件与交付工件',
-      'explored files and artifacts': '已探索文件与交付工件',
-      'ran command': '已运行命令',
-      'ran commands': '已运行命令',
-      edited: '已编辑',
-      'edited file': '已编辑文件',
-      'edited files': '已编辑文件',
-      'edited artifact': '已编辑交付工件',
-      'edited artifacts': '已编辑交付工件',
-      'edited file and artifact': '已编辑文件与交付工件',
-      'edited files and artifact': '已编辑文件与交付工件',
-      'edited file and artifacts': '已编辑文件与交付工件',
-      'edited files and artifacts': '已编辑文件与交付工件'
+      'explored file and artifact': '已探索檔案與交付工件',
+      'explored files and artifact': '已探索檔案與交付工件',
+      'explored file and artifacts': '已探索檔案與交付工件',
+      'explored files and artifacts': '已探索檔案與交付工件',
+      'ran command': '已執行命令',
+      'ran commands': '已執行命令',
+      edited: '已編輯',
+      'edited file': '已編輯檔案',
+      'edited files': '已編輯檔案',
+      'edited artifact': '已編輯交付工件',
+      'edited artifacts': '已編輯交付工件',
+      'edited file and artifact': '已編輯檔案與交付工件',
+      'edited files and artifact': '已編輯檔案與交付工件',
+      'edited file and artifacts': '已編輯檔案與交付工件',
+      'edited files and artifacts': '已編輯檔案與交付工件'
     };
     const RE_EPHEMERAL_DUAL_OR_COUNT_CLAUSE =
       /^(explored|edited|ran)\s+(?:(\d+)\s+)?(files?|artifacts?|commands?)(?:\s+and\s+(?:(\d+)\s+)?(files?|artifacts?|commands?))?$/i;
@@ -245,18 +245,18 @@
       const lowNoun = noun.toLowerCase();
       if (count) {
         const countedMap = {
-          file: '个文件',
-          files: '个文件',
-          artifact: '个交付工件',
-          artifacts: '个交付工件',
-          command: '条命令',
-          commands: '条命令'
+          file: '個檔案',
+          files: '個檔案',
+          artifact: '個交付工件',
+          artifacts: '個交付工件',
+          command: '條命令',
+          commands: '條命令'
         };
         return count + ' ' + (countedMap[lowNoun] || noun);
       }
       const bareMap = {
-        file: '文件',
-        files: '文件',
+        file: '檔案',
+        files: '檔案',
         artifact: '交付工件',
         artifacts: '交付工件',
         command: '命令',
@@ -269,7 +269,7 @@
       if (EPHEMERAL_CLAUSE_MAP[low]) return EPHEMERAL_CLAUSE_MAP[low];
       const mCount = low.match(RE_EPHEMERAL_DUAL_OR_COUNT_CLAUSE);
       if (mCount) {
-        const vMap = { explored: '已探索', edited: '已编辑', ran: '已运行' };
+        const vMap = { explored: '已探索', edited: '已編輯', ran: '已執行' };
         const verb = vMap[mCount[1]] || mCount[1];
         const firstObj = formatEphemeralObjectZh(mCount[2], mCount[3]);
         const head = mCount[2] ? verb + ' ' + firstObj : verb + firstObj;
@@ -277,26 +277,26 @@
           return head;
         }
         const secondObj = formatEphemeralObjectZh(mCount[4], mCount[5]);
-        return head + (mCount[4] ? '和 ' : '与') + secondObj;
+        return head + (mCount[4] ? '和 ' : '與') + secondObj;
       }
       return clause.trim();
     }
     const RE_EPHEMERAL_ACTIVE = /^(Editing|Reading|Listing|Searching)\s+(.+)$/;
     const EPHEMERAL_VERB_MAP = {
-      Editing: '正在编辑',
-      Reading: '正在读取',
+      Editing: '正在編輯',
+      Reading: '正在讀取',
       Listing: '正在列出',
-      Searching: '正在搜索'
+      Searching: '正在搜尋'
     };
     const EPHEMERAL_NOUN_MAP = {
-      file: '文件',
-      files: '文件',
+      file: '檔案',
+      files: '檔案',
       artifact: '交付工件',
       artifacts: '交付工件',
-      'file and artifact': '文件与交付工件',
-      'files and artifact': '文件与交付工件',
-      'file and artifacts': '文件与交付工件',
-      'files and artifacts': '文件与交付工件'
+      'file and artifact': '檔案與交付工件',
+      'files and artifact': '檔案與交付工件',
+      'file and artifacts': '檔案與交付工件',
+      'files and artifacts': '檔案與交付工件'
     };
     const RE_EPHEMERAL_PATH_OR_CODE = /[\/\\_`"'~*@#<>[\]{}=+$]|\.\w|\.\*/;
     const RE_EPHEMERAL_SINGLE_IDENT = /^(?:[A-Z0-9_]{2,}|[a-z]+[A-Z][a-zA-Z0-9]*|[a-z0-9]+[-_][a-z0-9_-]+)$/;
@@ -339,13 +339,13 @@
 
     function formatQuotaModelZh(rawModel) {
       const m = String(rawModel || '').trim();
-      return !m || /^this model$/i.test(m) ? '该模型' : m;
+      return !m || /^this model$/i.test(m) ? '該模型' : m;
     }
 
     function formatQuotaUpgradeZh(mUp) {
       const higherPrefix = mUp[1] ? '更高的 ' : ' ';
-      const limitDesc = mUp[3].toLowerCase() === 'the highest' ? '最高速率配额' : '更高的配额速率限制';
-      return '您可以升级到' + higherPrefix + 'Google AI ' + mUp[2] + ' 方案以获得' + limitDesc + '。';
+      const limitDesc = mUp[3].toLowerCase() === 'the highest' ? '最高速率配額' : '更高的配額速率限制';
+      return '您可以升級到' + higherPrefix + 'Google AI ' + mUp[2] + ' 方案以獲得' + limitDesc + '。';
     }
 
     function translateQuotaExhaustedZh(trimmed) {
@@ -362,12 +362,12 @@
       const mReset = trimmed.match(RE_QUOTA_RESET_SWITCH);
       if (mReset) {
         const mod = formatQuotaModelZh(mReset[1]);
-        return (mod === '该模型' ? '该模型' : mod + ' ') + '的配额将于 ' + mReset[2].trim() + ' 重置。请切换至其他可用模型继续。';
+        return (mod === '該模型' ? '該模型' : mod + ' ') + '的配額將於 ' + mReset[2].trim() + ' 重置。請切換至其他可用模型繼續。';
       }
       const mReached = trimmed.match(RE_QUOTA_REACHED_SWITCH);
       if (mReached) {
         const mod = formatQuotaModelZh(mReached[1]);
-        return (mod === '该模型' ? '该模型' : mod + ' ') + '的配额已用尽。请切换至其他可用模型继续。';
+        return (mod === '該模型' ? '該模型' : mod + ' ') + '的配額已用盡。請切換至其他可用模型繼續。';
       }
 
       let rest = trimmed;
@@ -378,21 +378,21 @@
         const needPart = mCredits[1] ? '至少 ' + mCredits[1] + ' ' : '更多 ';
         const mod = formatQuotaModelZh(mCredits[2]);
         parts.push(
-          '发送消息需要' + needPart + 'AI 点数。如需立即继续使用' + (mod === '该模型' ? '该模型' : ' ' + mod) + '，请购买更多 AI 点数。'
+          '傳送訊息需要' + needPart + 'AI 點數。如需立即繼續使用' + (mod === '該模型' ? '該模型' : ' ' + mod) + '，請購買更多 AI 點數。'
         );
         rest = rest.slice(mCredits[0].length);
       }
 
       const mRefresh = rest.match(RE_QUOTA_BASELINE_REFRESH);
       if (mRefresh) {
-        parts.push('当前方案的基础配额将于 ' + mRefresh[1].trim() + ' 刷新。');
+        parts.push('目前方案的基礎配額將於 ' + mRefresh[1].trim() + ' 重新整理。');
         rest = rest.slice(mRefresh[0].length);
       }
 
       const mOver = rest.match(RE_QUOTA_ENABLE_OVERAGES);
       if (mOver) {
         const mod = formatQuotaModelZh(mOver[1]);
-        parts.push('如需立即继续使用' + (mod === '该模型' ? '该模型' : ' ' + mod) + '，请开启 AI 点数超额抵扣。');
+        parts.push('如需立即繼續使用' + (mod === '該模型' ? '該模型' : ' ' + mod) + '，請開啟 AI 點數超額抵扣。');
         rest = rest.slice(mOver[0].length);
       }
 
@@ -449,26 +449,26 @@
 
     function formatCompactDurationZh(str) {
       const s = String(str || '').trim();
-      if (s === '<1m' || s === '< 1m') return '不到 1 分钟';
+      if (s === '<1m' || s === '< 1m') return '不到 1 分鐘';
       return s
         .replace(/(\d+)\s*d\b/gi, '$1 天')
-        .replace(/(\d+)\s*h\b/gi, '$1 小时')
-        .replace(/(\d+)\s*m\b/gi, '$1 分钟')
+        .replace(/(\d+)\s*h\b/gi, '$1 小時')
+        .replace(/(\d+)\s*m\b/gi, '$1 分鐘')
         .replace(/(\d+)\s*s\b/gi, '$1 秒')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
     function formatUpdatedAtZh(datePart, timePart) {
-      if (!datePart) return '更新于 ' + timePart.trim();
+      if (!datePart) return '更新於 ' + timePart.trim();
       const mEnDate = datePart.trim().match(/^([A-Za-z]{3})\s+(\d{1,2})$/);
       if (mEnDate) {
         const mNum = MONTH_SHORT_MAP[mEnDate[1].toLowerCase()];
         if (mNum) {
-          return '更新于 ' + mNum + '月' + mEnDate[2] + '日 ' + timePart.trim();
+          return '更新於 ' + mNum + '月' + mEnDate[2] + '日 ' + timePart.trim();
         }
       }
-      return '更新于 ' + datePart.trim() + ' ' + timePart.trim();
+      return '更新於 ' + datePart.trim() + ' ' + timePart.trim();
     }
 
     function isExcludedElement(el, batchSafeSet) {
@@ -538,53 +538,53 @@
           return null;
         }
       }
-      if (trimmed === 'Plan' && baseVal === '计划' && contextEl.closest('[role="dialog"]')) {
+      if (trimmed === 'Plan' && baseVal === '計劃' && contextEl.closest('[role="dialog"]')) {
         return '方案套餐';
       }
       if (trimmed === 'Pin' && contextEl.closest('[data-testid="conversation-pin-menu-item"]')) {
-        return '置顶';
+        return '釘選';
       }
       if (trimmed === 'Unpin' && contextEl.closest('[data-testid="conversation-pin-menu-item"]')) {
-        return '取消置顶';
+        return '取消釘選';
       }
       if (trimmed === 'Default') {
         if (contextEl.closest('[data-testid="permissions-default-tag"]')) {
-          return '全局默认';
+          return '全域預設';
         }
         if (contextEl.closest('[data-testid="permissions-preset-option-default"], [data-testid="permissions-selector-trigger"]')) {
-          return '敏感确认 (Default)';
+          return '敏感確認 (Default)';
         }
         const permOpt = contextEl.closest('[role="option"], [role="menuitem"]');
         const optTxt = permOpt ? permOpt.textContent || '' : '';
-        if (optTxt.includes('Ask before sensitive operations') || optTxt.includes('执行敏感操作前进行确认')) {
-          return '敏感确认 (Default)';
+        if (optTxt.includes('Ask before sensitive operations') || optTxt.includes('執行敏感操作前進行確認')) {
+          return '敏感確認 (Default)';
         }
       }
       if (
         trimmed === 'View' &&
-        baseVal === '视图' &&
+        baseVal === '檢視' &&
         contextEl.closest('button') &&
         !contextEl.closest('[aria-haspopup], [role="menuitem"], [role="menu"], header')
       ) {
-        return '查看';
+        return '檢視';
       }
-      if (trimmed === 'Type' && baseVal === '类型') {
+      if (trimmed === 'Type' && baseVal === '型別') {
         const pTxt = contextEl.parentElement ? contextEl.parentElement.textContent || '' : '';
-        if (/\band select\b|\/plan\b/i.test(pTxt)) return '键入';
+        if (/\band select\b|\/plan\b/i.test(pTxt)) return '鍵入';
       }
       if (trimmed === 'Actions' && baseVal === '操作') {
         const menuContainer = contextEl.closest('[role="menu"], [data-radix-popper-content-wrapper]');
         if (menuContainer && !contextEl.closest('[role="dialog"], [cmdk-list]')) {
           const mTxt = menuContainer.textContent || '';
-          if (mTxt.includes('Mentions') || mTxt.includes('提及引用') || mTxt.includes('Add Context') || mTxt.includes('添加上下文')) {
+          if (mTxt.includes('Mentions') || mTxt.includes('提及引用') || mTxt.includes('Add Context') || mTxt.includes('新增上下文')) {
             return '快捷指令 (/)';
           }
         }
       }
-      if (trimmed === 'Machine' && baseVal === '整机') {
+      if (trimmed === 'Machine' && baseVal === '整機') {
         const rowContainer = contextEl.closest('div') && contextEl.closest('div').parentElement;
         if (rowContainer && rowContainer.querySelector('[data-testid="new-sidecar-cloud-environment"]')) {
-          return '运行主机';
+          return '執行主機';
         }
       }
       if (trimmed === 'Blocked' && baseVal === '已阻塞' && !contextEl.closest('[data-testid="conversation-row-sidebar"]')) {
@@ -595,12 +595,12 @@
       }
       if (trimmed === 'when working') {
         const pTxt = contextEl.parentElement ? contextEl.parentElement.textContent || '' : '';
-        if (pTxt.includes('Global Permissions') || pTxt.includes('全局权限')) return '，适用于';
+        if (pTxt.includes('Global Permissions') || pTxt.includes('全域許可權')) return '，適用於';
       }
       if ((trimmed === 'in this project' || trimmed === 'in this workspace') && baseVal === undefined) {
         const pTxt = contextEl.parentElement ? contextEl.parentElement.textContent || '' : '';
-        if (pTxt.includes('Global Permissions') || pTxt.includes('全局权限') || pTxt.includes('when working') || pTxt.includes('适用于')) {
-          return trimmed === 'in this project' ? '当前项目' : '当前工作区';
+        if (pTxt.includes('Global Permissions') || pTxt.includes('全域許可權') || pTxt.includes('when working') || pTxt.includes('適用於')) {
+          return trimmed === 'in this project' ? '目前專案' : '目前工作區';
         }
       }
       if (
@@ -611,14 +611,14 @@
         return '管理';
       }
       if ((trimmed === 'Agents' || trimmed === 'People') && baseVal === undefined && contextEl.closest('[data-testid="chat-mention-section-header"]')) {
-        return trimmed === 'Agents' ? '智能体' : '成员';
+        return trimmed === 'Agents' ? '代理' : '成員';
       }
       if (
         (trimmed === 'Finish signing in to' || trimmed === 'in your browser.' || trimmed === 'in your browser') &&
         baseVal === undefined &&
         contextEl.closest('[data-testid="composer-connector-sign-in"]')
       ) {
-        return trimmed === 'Finish signing in to' ? '请在浏览器中完成' : '的登录。';
+        return trimmed === 'Finish signing in to' ? '請在瀏覽器中完成' : '的登入。';
       }
       if (baseVal === undefined && contextEl.closest('[data-testid="context-usage-panel"]')) {
         if (trimmed === '% used') return '% 已用';
@@ -629,18 +629,18 @@
         return ' 次可用';
       }
       if (baseVal === undefined && contextEl.closest('[data-testid="banked-reset-confirm-description"]')) {
-        if (trimmed === 'This will restore your') return '这将把您的';
-        if (trimmed === 'back to 100% using your') return '恢复至 100%，消耗您';
-        if (trimmed === 'soonest-expiring banked reset') return '最早过期的储存重置';
-        if (trimmed === 'banked reset') return '的储存重置';
+        if (trimmed === 'This will restore your') return '這將把您的';
+        if (trimmed === 'back to 100% using your') return '恢復至 100%，消耗您';
+        if (trimmed === 'soonest-expiring banked reset') return '最早過期的儲存重置';
+        if (trimmed === 'banked reset') return '的儲存重置';
       }
       if (trimmed === 'You have' && baseVal === undefined && contextEl.closest('[data-testid="banked-reset-offer-hint"]')) {
         return '您有';
       }
       if (baseVal === undefined && contextEl.closest('[data-testid="api-keys-section"]')) {
-        if (trimmed === 'Add') return '添加';
+        if (trimmed === 'Add') return '新增';
         if (trimmed === 'to use Gemini models at API pricing for chats on this computer.') {
-          return '即可在本机对话中按 API 定价使用 Gemini 模型。';
+          return '即可在本機對話中按 API 定價使用 Gemini 模型。';
         }
       }
       if (
@@ -653,36 +653,36 @@
       if (baseVal === undefined && contextEl.closest('[data-testid="computer-confirmation-card"]')) {
         if (trimmed === 'Approve') return '批准';
         if (trimmed === 'Action') return '操作';
-        if (trimmed === 'App') return '应用';
-        if (trimmed === 'Window') return '窗口';
+        if (trimmed === 'App') return '應用';
+        if (trimmed === 'Window') return '視窗';
         if (trimmed === 'Element') return '元素';
-        if (trimmed === 'To') return '对象';
-        if (trimmed === 'Site') return '网站';
-        if (trimmed === 'Verified') return '已核验';
+        if (trimmed === 'To') return '物件';
+        if (trimmed === 'Site') return '網站';
+        if (trimmed === 'Verified') return '已核驗';
       }
       if (baseVal === undefined && contextEl.closest('[data-testid="replace-skill-modal"]')) {
-        if (trimmed === 'A personal skill named') return '名为';
+        if (trimmed === 'A personal skill named') return '名為';
         if (trimmed === 'already exists. Replace it with the selected folder?') {
-          return '的个人技能已存在。要用所选文件夹替换它吗？';
+          return '的個人技能已存在。要用所選資料夾替換它嗎？';
         }
-        if (trimmed === 'Replace') return '替换';
+        if (trimmed === 'Replace') return '替換';
       }
       if (trimmed === 'Queued' && baseVal === undefined && contextEl.closest('[data-testid="session-delivery-chip"]')) {
-        return '排队中';
+        return '排隊中';
       }
       if ((trimmed === 'Accurate' || trimmed === 'Skip') && baseVal === undefined && contextEl.closest('[data-testid="voice-call-feedback"]')) {
-        return trimmed === 'Accurate' ? '内容准确' : '跳过';
+        return trimmed === 'Accurate' ? '內容準確' : '跳過';
       }
       if (
         baseVal === undefined &&
         contextEl.closest('[data-testid="environment-env-vars-section"], [data-testid="environment-network-secrets-section"]')
       ) {
-        if (trimmed === 'Replace') return '替换';
+        if (trimmed === 'Replace') return '替換';
         if (trimmed === 'Configure') return '配置';
-        if (trimmed === 'Global') return '全局';
+        if (trimmed === 'Global') return '全域';
       }
       if (baseVal === undefined && contextEl.closest('[data-testid="credential-modal"]')) {
-        if (trimmed === 'Key') return '键名';
+        if (trimmed === 'Key') return '鍵名';
         if (trimmed === 'Value') return '值';
         if (trimmed === 'Scope') return '作用域';
       }
@@ -708,7 +708,7 @@
       const trimmed = raw.trim();
       if (!trimmed) return null;
 
-      // 1. 无原型静态词典 O(1) 精确匹配（多词附 Sentence/Title Case 大小写回退）+ 上下文消歧（附句尾句号自动回退；函数式 replace 防止 $&/$1 二次展开）
+      // 1. 無原型靜態詞典 O(1) 精確匹配（多詞附 Sentence/Title Case 大小寫回退）+ 上下文消歧（附句尾句號自動回退；函式式 replace 防止 $&/$1 二次展開）
       let replacement = resolveContextualDictTranslation(trimmed, contextEl, lookupRawDict(trimmed), false);
       if (replacement === null) return null;
       if (typeof replacement !== 'string' && trimmed.endsWith('.')) {
@@ -726,19 +726,19 @@
         return replaceTrimmed(raw, trimmed, replacement);
       }
 
-      // 2. 快速短路：不含任何英文字母直接跳过动态正则
+      // 2. 快速短路：不含任何英文字母直接跳過動態正則
       if (!RE_HAS_ALPHA.test(trimmed)) return null;
 
       const isSwarmFrame = typeof IS_SWARM_PLUGIN_FRAME !== 'undefined' && IS_SWARM_PLUGIN_FRAME;
 
-      // 3. 首字符 O(1) 分流动态正则匹配
+      // 3. 首字元 O(1) 分流動態正則匹配
       const c0 = trimmed.charCodeAt(0);
       if (c0 >= 48 && c0 <= 57) {
-        // 以数字 '0'-'9' 开头
+        // 以數字 '0'-'9' 開頭
         const mPct = trimmed.match(RE_PCT_LEFT);
-        if (mPct) return replaceTrimmed(raw, trimmed, mPct[1] + '% 剩余');
+        if (mPct) return replaceTrimmed(raw, trimmed, mPct[1] + '% 剩餘');
         const mPctCtx = trimmed.match(RE_PCT_CONTEXT_USED);
-        if (mPctCtx) return replaceTrimmed(raw, trimmed, '上下文窗口已占用 ' + mPctCtx[1] + '%');
+        if (mPctCtx) return replaceTrimmed(raw, trimmed, '上下文視窗已佔用 ' + mPctCtx[1] + '%');
         const mBankAvail = trimmed.match(RE_BANKED_N_AVAILABLE);
         if (
           mBankAvail &&
@@ -749,17 +749,17 @@
         }
         const mBankLeft = trimmed.match(RE_BANKED_N_LEFT);
         if (mBankLeft && contextEl && contextEl.closest && contextEl.closest('[data-testid="banked-resets-section"]')) {
-          return replaceTrimmed(raw, trimmed, '剩余 ' + mBankLeft[1] + ' 次');
+          return replaceTrimmed(raw, trimmed, '剩餘 ' + mBankLeft[1] + ' 次');
         }
         const mWinComb = trimmed.match(RE_WINDOW_LIMIT_COMBINED);
         if (mWinComb) {
           const u = UNIT_MAP_SHORT[mWinComb[2].toLowerCase()] || mWinComb[2];
-          return replaceTrimmed(raw, trimmed, mWinComb[1] + ' ' + u + '限额，' + formatCompactDurationZh(mWinComb[3]) + '后重置');
+          return replaceTrimmed(raw, trimmed, mWinComb[1] + ' ' + u + '限額，' + formatCompactDurationZh(mWinComb[3]) + '後重置');
         }
         const mWin = trimmed.match(RE_WINDOW_LIMIT);
         if (mWin) {
           const u = UNIT_MAP_SHORT[mWin[2].toLowerCase()] || mWin[2];
-          return replaceTrimmed(raw, trimmed, mWin[1] + ' ' + u + '限额');
+          return replaceTrimmed(raw, trimmed, mWin[1] + ' ' + u + '限額');
         }
         const mRel = trimmed.match(RE_REL_TIME);
         if (mRel) {
@@ -767,13 +767,13 @@
           return replaceTrimmed(raw, trimmed, mRel[1] + ' ' + unit + '前');
         }
         const mTasksDone = trimmed.match(RE_SWARM_OF_TASKS_DONE);
-        if (mTasksDone) return replaceTrimmed(raw, trimmed, '已完成 ' + mTasksDone[1] + ' / ' + mTasksDone[2] + ' 项任务');
+        if (mTasksDone) return replaceTrimmed(raw, trimmed, '已完成 ' + mTasksDone[1] + ' / ' + mTasksDone[2] + ' 項任務');
         const mOfDone = trimmed.match(RE_SWARM_OF_DONE);
         if (mOfDone) return replaceTrimmed(raw, trimmed, '已完成 ' + mOfDone[1] + ' / ' + mOfDone[2]);
         const mThreadsOpen = trimmed.match(RE_SWARM_THREADS_OPEN);
-        if (mThreadsOpen) return replaceTrimmed(raw, trimmed, mThreadsOpen[1] + ' 个进行中的话题');
+        if (mThreadsOpen) return replaceTrimmed(raw, trimmed, mThreadsOpen[1] + ' 個進行中的話題');
         const mUpdCnt = trimmed.match(RE_UPDATES_COUNT);
-        if (mUpdCnt) return replaceTrimmed(raw, trimmed, mUpdCnt[1] + ' 条进展');
+        if (mUpdCnt) return replaceTrimmed(raw, trimmed, mUpdCnt[1] + ' 條進展');
         const mSteps = trimmed.match(RE_STEPS_CHIP);
         if (mSteps) return replaceTrimmed(raw, trimmed, mSteps[1] + ' 步');
         const mDays = trimmed.match(RE_DAYS_COUNT);
@@ -781,30 +781,30 @@
         const mSecs = trimmed.match(RE_SECONDS_COUNT);
         if (mSecs) return replaceTrimmed(raw, trimmed, mSecs[1] + ' 秒');
         const mFilesChg = trimmed.match(RE_FILES_CHANGED);
-        if (mFilesChg) return replaceTrimmed(raw, trimmed, mFilesChg[1] + ' 个文件变更');
+        if (mFilesChg) return replaceTrimmed(raw, trimmed, mFilesChg[1] + ' 個檔案變更');
         const mToolsSignIn = trimmed.match(RE_TOOLS_SIGN_IN);
-        if (mToolsSignIn) return replaceTrimmed(raw, trimmed, mToolsSignIn[1] + ' 个工具 · 登录以启用更多');
+        if (mToolsSignIn) return replaceTrimmed(raw, trimmed, mToolsSignIn[1] + ' 個工具 · 登入以啟用更多');
         const mTools = trimmed.match(RE_TOOLS);
-        if (mTools) return replaceTrimmed(raw, trimmed, mTools[1] + ' 个工具');
+        if (mTools) return replaceTrimmed(raw, trimmed, mTools[1] + ' 個工具');
         const mDemoted = trimmed.match(RE_DEMOTED);
-        if (mDemoted) return replaceTrimmed(raw, trimmed, mDemoted[1] + ' 项已降级');
+        if (mDemoted) return replaceTrimmed(raw, trimmed, mDemoted[1] + ' 項已降級');
         const mExcluded = trimmed.match(RE_EXCLUDED);
-        if (mExcluded) return replaceTrimmed(raw, trimmed, mExcluded[1] + ' 项已排除');
+        if (mExcluded) return replaceTrimmed(raw, trimmed, mExcluded[1] + ' 項已排除');
         const mToolsExcl = trimmed.match(RE_TOOLS_EXCLUDED);
-        if (mToolsExcl) return replaceTrimmed(raw, trimmed, mToolsExcl[1] + ' 个工具已排除');
+        if (mToolsExcl) return replaceTrimmed(raw, trimmed, mToolsExcl[1] + ' 個工具已排除');
         const mActiveConvs = trimmed.match(RE_ACTIVE_CONVS);
-        if (mActiveConvs) return replaceTrimmed(raw, trimmed, mActiveConvs[1] + ' 个进行中的会话');
+        if (mActiveConvs) return replaceTrimmed(raw, trimmed, mActiveConvs[1] + ' 個進行中的會話');
         const mProjects = trimmed.match(RE_PROJECTS_COUNT);
-        if (mProjects) return replaceTrimmed(raw, trimmed, mProjects[1] + ' 个项目');
+        if (mProjects) return replaceTrimmed(raw, trimmed, mProjects[1] + ' 個專案');
         const mCallsMb = trimmed.match(RE_CALLS_MB);
-        if (mCallsMb) return replaceTrimmed(raw, trimmed, mCallsMb[1] + ' 次通话 · ' + mCallsMb[2]);
+        if (mCallsMb) return replaceTrimmed(raw, trimmed, mCallsMb[1] + ' 次通話 · ' + mCallsMb[2]);
         return null;
       }
 
       if (c0 === 183) {
         const mBankExp = trimmed.match(RE_BANKED_RESET_EXPIRES);
         if (mBankExp) {
-          return replaceTrimmed(raw, trimmed, '· 过期时间：' + mBankExp[1].trim() + '（剩余 ' + mBankExp[2] + ' 天）');
+          return replaceTrimmed(raw, trimmed, '· 過期時間：' + mBankExp[1].trim() + '（剩餘 ' + mBankExp[2] + ' 天）');
         }
         return null;
       }
@@ -813,86 +813,86 @@
       if (firstUpper === 'C') {
         const mCtxFull = trimmed.match(RE_CONTEXT_WINDOW_FULL);
         if (mCtxFull) {
-          const prefix = mCtxFull[1] ? '上下文窗口约已占用 ' : '上下文窗口已占用 ';
-          const suffix = mCtxFull[3] ? '，上次回复后已压缩' : '';
+          const prefix = mCtxFull[1] ? '上下文視窗約已佔用 ' : '上下文視窗已佔用 ';
+          const suffix = mCtxFull[3] ? '，上次回覆後已壓縮' : '';
           return replaceTrimmed(raw, trimmed, prefix + mCtxFull[2] + '%' + suffix);
         }
         const mRestartApply = trimmed.match(RE_RESTART_TO_APPLY);
         if (mRestartApply) {
-          return replaceTrimmed(raw, trimmed, '重启 ' + mRestartApply[1].trim() + ' 后生效。');
+          return replaceTrimmed(raw, trimmed, '重新啟動 ' + mRestartApply[1].trim() + ' 後生效。');
         }
         const mImpCookies = trimmed.match(RE_COULD_NOT_IMPORT_COOKIES);
         if (mImpCookies) {
-          return replaceTrimmed(raw, trimmed, '无法导入 ' + mImpCookies[1].trim() + ' 的 Cookie。');
+          return replaceTrimmed(raw, trimmed, '無法匯入 ' + mImpCookies[1].trim() + ' 的 Cookie。');
         }
         const mCloudProj = trimmed.match(RE_SURFACE_PROJECT_BRANCH);
         if (mCloudProj) {
-          return replaceTrimmed(raw, trimmed, (mCloudProj[1] === 'Cloud' ? '云端' : '远程') + '项目 (' + mCloudProj[2].trim() + ')');
+          return replaceTrimmed(raw, trimmed, (mCloudProj[1] === 'Cloud' ? '雲端' : '遠端') + '專案 (' + mCloudProj[2].trim() + ')');
         }
       } else if (firstUpper === 'S') {
         const mSignInSurf = trimmed.match(RE_SIGN_IN_SURFACE);
         if (mSignInSurf) {
-          return replaceTrimmed(raw, trimmed, '登录 ' + mSignInSurf[1].trim() + '（' + (mSignInSurf[2] === 'Cloud' ? '云端' : '远程') + '）');
+          return replaceTrimmed(raw, trimmed, '登入 ' + mSignInSurf[1].trim() + '（' + (mSignInSurf[2] === 'Cloud' ? '雲端' : '遠端') + '）');
         }
         const mSeeAll = trimmed.match(RE_SEE_ALL);
-        if (mSeeAll) return replaceTrimmed(raw, trimmed, '查看全部 (' + mSeeAll[1] + ')');
+        if (mSeeAll) return replaceTrimmed(raw, trimmed, '檢視全部 (' + mSeeAll[1] + ')');
         const mBreakdowns = trimmed.match(RE_SHOW_BREAKDOWNS);
-        if (mBreakdowns) return replaceTrimmed(raw, trimmed, '展开明细 (' + mBreakdowns[1] + ' 项)');
+        if (mBreakdowns) return replaceTrimmed(raw, trimmed, '展開明細 (' + mBreakdowns[1] + ' 項)');
         const mMoreSub = trimmed.match(RE_SHOW_MORE_SUBAGENTS);
-        if (mMoreSub) return replaceTrimmed(raw, trimmed, '显示另外 ' + mMoreSub[1] + ' 个子智能体');
+        if (mMoreSub) return replaceTrimmed(raw, trimmed, '顯示另外 ' + mMoreSub[1] + ' 個子代理');
         const mShowMore = trimmed.match(RE_SHOW_N_MORE);
         if (mShowMore) {
           return replaceTrimmed(
             raw,
             trimmed,
             mShowMore[2]
-              ? '再显示 ' + mShowMore[1] + ' 项（剩余 ' + mShowMore[2] + ' 项）'
-              : '再显示 ' + mShowMore[1] + ' 项'
+              ? '再顯示 ' + mShowMore[1] + ' 項（剩餘 ' + mShowMore[2] + ' 項）'
+              : '再顯示 ' + mShowMore[1] + ' 項'
           );
         }
         const mSavedKey = trimmed.match(RE_SAVED_API_KEY_ENDING);
         if (mSavedKey) {
-          return replaceTrimmed(raw, trimmed, '已保存尾号为 ' + mSavedKey[1].trim() + ' 的 Gemini API 密钥');
+          return replaceTrimmed(raw, trimmed, '已儲存尾號為 ' + mSavedKey[1].trim() + ' 的 Gemini API 金鑰');
         }
         const mEarlierPosts = trimmed.match(RE_SWARM_SHOW_EARLIER_POSTS);
         if (mEarlierPosts) {
-          return replaceTrimmed(raw, trimmed, '显示更早的 ' + mEarlierPosts[1] + ' 条发言（还有 ' + mEarlierPosts[2] + ' 条更早）');
+          return replaceTrimmed(raw, trimmed, '顯示更早的 ' + mEarlierPosts[1] + ' 條發言（還有 ' + mEarlierPosts[2] + ' 條更早）');
         }
         const mSearchGoogle = trimmed.match(RE_SEARCH_GOOGLE);
-        if (mSearchGoogle) return replaceTrimmed(raw, trimmed, '使用 Google 搜索“' + mSearchGoogle[1] + '”');
+        if (mSearchGoogle) return replaceTrimmed(raw, trimmed, '使用 Google 搜尋“' + mSearchGoogle[1] + '”');
         const mSysDef = trimmed.match(RE_SYSTEM_DEFAULT_APP);
-        if (mSysDef) return replaceTrimmed(raw, trimmed, '系统默认（' + mSysDef[1].trim() + '）');
+        if (mSysDef) return replaceTrimmed(raw, trimmed, '系統預設（' + mSysDef[1].trim() + '）');
         const activeSearch = translateEphemeralActive(trimmed, contextEl);
         if (activeSearch) return replaceTrimmed(raw, trimmed, activeSearch);
       } else if (firstUpper === 'P') {
         const mPermDel = trimmed.match(RE_PERM_DELETE);
         if (mPermDel) {
-          return replaceTrimmed(raw, trimmed, '永久删除 ' + mPermDel[1] + ' 及 ' + mPermDel[2] + ' 个进行中的会话。');
+          return replaceTrimmed(raw, trimmed, '永久刪除 ' + mPermDel[1] + ' 及 ' + mPermDel[2] + ' 個進行中的會話。');
         }
         const mPluginPill = trimmed.match(RE_PLUGIN_PILL);
         if (mPluginPill && contextEl && contextEl.closest && contextEl.closest('[data-testid="credential-plugin-pill"]')) {
-          return replaceTrimmed(raw, trimmed, '插件：' + mPluginPill[1].trim());
+          return replaceTrimmed(raw, trimmed, '外掛：' + mPluginPill[1].trim());
         }
       } else if (firstUpper === 'W' || firstUpper === 'M') {
         if (firstUpper === 'M') {
           const mMoveGrp = trimmed.match(RE_MOVE_TO_GROUP_NAMED);
-          if (mMoveGrp) return replaceTrimmed(raw, trimmed, '移至分组：' + mMoveGrp[1].trim());
+          if (mMoveGrp) return replaceTrimmed(raw, trimmed, '移至分組：' + mMoveGrp[1].trim());
           const mManageApp = trimmed.match(RE_MANAGE_APP_SETTINGS);
-          if (mManageApp) return replaceTrimmed(raw, trimmed, '管理 ' + mManageApp[1].trim() + ' 的应用设置。');
+          if (mManageApp) return replaceTrimmed(raw, trimmed, '管理 ' + mManageApp[1].trim() + ' 的應用設定。');
         }
         const mNamed = trimmed.match(RE_NAMED_LIMIT_RESETS);
         if (mNamed) {
           const pZh = NAMED_PERIOD_MAP[mNamed[1].toLowerCase()] || mNamed[1];
-          return replaceTrimmed(raw, trimmed, pZh + '限额，' + formatCompactDurationZh(mNamed[2]) + '后重置');
+          return replaceTrimmed(raw, trimmed, pZh + '限額，' + formatCompactDurationZh(mNamed[2]) + '後重置');
         }
         if (firstUpper === 'W') {
           const mWaitingOn = trimmed.match(RE_SWARM_WAITING_ON);
           if (mWaitingOn) return replaceTrimmed(raw, trimmed, '等待 ' + mWaitingOn[1]);
           const mWorkingFor = trimmed.match(RE_SWARM_WORKING_FOR);
-          if (mWorkingFor) return replaceTrimmed(raw, trimmed, '正在为 ' + mWorkingFor[1] + ' 工作');
+          if (mWorkingFor) return replaceTrimmed(raw, trimmed, '正在為 ' + mWorkingFor[1] + ' 工作');
           const mWorkedUpd = trimmed.match(RE_WORKED_FOR_UPDATES);
           if (mWorkedUpd) {
-            return replaceTrimmed(raw, trimmed, '已工作 ' + mWorkedUpd[1].trim() + ' · ' + mWorkedUpd[2] + ' 条进展');
+            return replaceTrimmed(raw, trimmed, '已工作 ' + mWorkedUpd[1].trim() + ' · ' + mWorkedUpd[2] + ' 條進展');
           }
           const mWorked = trimmed.match(RE_WORKED_FOR);
           if (mWorked) return replaceTrimmed(raw, trimmed, '已工作 ' + mWorked[1]);
@@ -904,39 +904,39 @@
         if (mThinking) return replaceTrimmed(raw, trimmed, '正在思考 ' + mThinking[1] + (mThinking[2] || ''));
         const mSwarmTo = trimmed.match(RE_SWARM_TO);
         if (mSwarmTo && (isSwarmFrame || mSwarmTo[1].startsWith('@'))) {
-          return replaceTrimmed(raw, trimmed, '发给 ' + mSwarmTo[1]);
+          return replaceTrimmed(raw, trimmed, '發給 ' + mSwarmTo[1]);
         }
         const mDelRec = trimmed.match(RE_DELETE_RECORDINGS_CONFIRM);
         if (mDelRec) {
-          return replaceTrimmed(raw, trimmed, '这将从您的设备中删除 ' + mDelRec[1] + ' 条通话录音（' + mDelRec[2] + '），此操作无法撤销。');
+          return replaceTrimmed(raw, trimmed, '這將從您的裝置中刪除 ' + mDelRec[1] + ' 條通話錄音（' + mDelRec[2] + '），此操作無法撤銷。');
         }
         const mTrustFolders = trimmed.match(RE_TRUST_FOLDERS_IN);
         if (mTrustFolders) {
-          return replaceTrimmed(raw, trimmed, '信任 ' + mTrustFolders[1].trim() + ' 中的文件夹？');
+          return replaceTrimmed(raw, trimmed, '信任 ' + mTrustFolders[1].trim() + ' 中的資料夾？');
         }
         const mTrustedThru = trimmed.match(RE_TRUSTED_THROUGH);
         if (mTrustedThru) {
-          return replaceTrimmed(raw, trimmed, '通过 ' + mTrustedThru[1].trim() + ' 继承信任');
+          return replaceTrimmed(raw, trimmed, '通過 ' + mTrustedThru[1].trim() + ' 繼承信任');
         }
         const mQuotaT = translateQuotaExhaustedZh(trimmed);
         if (mQuotaT) return replaceTrimmed(raw, trimmed, mQuotaT);
       } else if (firstUpper === 'F') {
         const mSwarmFrom = trimmed.match(RE_SWARM_FROM);
         if (mSwarmFrom && (isSwarmFrame || mSwarmFrom[1].startsWith('@'))) {
-          return replaceTrimmed(raw, trimmed, '来自 ' + mSwarmFrom[1]);
+          return replaceTrimmed(raw, trimmed, '來自 ' + mSwarmFrom[1]);
         }
       } else if (firstUpper === 'N') {
         const mNoConn = trimmed.match(RE_NO_CONNECTORS_MATCH);
         if (mNoConn) {
-          return replaceTrimmed(raw, trimmed, '没有匹配“' + mNoConn[1] + '”的连接器');
+          return replaceTrimmed(raw, trimmed, '沒有匹配“' + mNoConn[1] + '”的連線器');
         }
         const mNoSrvPort = trimmed.match(RE_NO_SERVER_PORT);
         if (mNoSrvPort) {
-          const surfZh = mNoSrvPort[2].toLowerCase() === 'cloud' ? '云端' : '远程';
+          const surfZh = mNoSrvPort[2].toLowerCase() === 'cloud' ? '雲端' : '遠端';
           return replaceTrimmed(
             raw,
             trimmed,
-            surfZh + '工作区内的 ' + mNoSrvPort[1] + ' 端口当前没有服务在监听。请先启动服务（或让智能体启动），然后重试。'
+            surfZh + '工作區內的 ' + mNoSrvPort[1] + ' 埠目前沒有服務在監聽。請先啟動服務（或讓代理啟動），然後重試。'
           );
         }
         const mNeverAllow = trimmed.match(RE_NEVER_ALLOW_APP);
@@ -946,36 +946,36 @@
           contextEl.closest &&
           contextEl.closest('[data-testid="computer-app-policy-retry"], [data-testid="computer-app-policies"]')
         ) {
-          return replaceTrimmed(raw, trimmed, '永不允许 ' + mNeverAllow[1].trim());
+          return replaceTrimmed(raw, trimmed, '永不允許 ' + mNeverAllow[1].trim());
         }
       } else if (firstUpper === 'O') {
         const mOpenHandle = trimmed.match(RE_SWARM_OPEN_HANDLE);
-        if (mOpenHandle) return replaceTrimmed(raw, trimmed, '打开 ' + mOpenHandle[1]);
+        if (mOpenHandle) return replaceTrimmed(raw, trimmed, '開啟 ' + mOpenHandle[1]);
       } else if (firstUpper === 'G') {
         const mGoBoard = trimmed.match(RE_SWARM_GOTO_SEQ);
-        if (mGoBoard) return replaceTrimmed(raw, trimmed, '跳转到看板中的 #' + mGoBoard[1]);
+        if (mGoBoard) return replaceTrimmed(raw, trimmed, '跳轉到看板中的 #' + mGoBoard[1]);
       } else if (firstUpper === 'E' || firstUpper === 'R' || firstUpper === 'L') {
         if (firstUpper === 'E') {
           const mExportPct = trimmed.match(RE_SWARM_EXPORTING_PCT);
-          if (mExportPct) return replaceTrimmed(raw, trimmed, '正在导出 ' + mExportPct[1] + '%');
+          if (mExportPct) return replaceTrimmed(raw, trimmed, '正在匯出 ' + mExportPct[1] + '%');
           const mOauthField = trimmed.match(RE_OAUTH_ENTER_FIELD);
-          if (mOauthField) return replaceTrimmed(raw, trimmed, '请输入您的 ' + mOauthField[1].trim() + ' 以继续 OAuth 登录。');
+          if (mOauthField) return replaceTrimmed(raw, trimmed, '請輸入您的 ' + mOauthField[1].trim() + ' 以繼續 OAuth 登入。');
         }
         if (firstUpper === 'L') {
           const mLoadEarlier = trimmed.match(RE_SWARM_LOADING_EARLIER_POSTS);
-          if (mLoadEarlier) return replaceTrimmed(raw, trimmed, '正在加载更早的发言…（还有 ' + mLoadEarlier[1] + ' 条更早）');
+          if (mLoadEarlier) return replaceTrimmed(raw, trimmed, '正在載入更早的發言…（還有 ' + mLoadEarlier[1] + ' 條更早）');
         }
         if (firstUpper === 'R') {
           const mRenderFile = trimmed.match(RE_SWARM_RENDERING_FILE);
           if (mRenderFile) return replaceTrimmed(raw, trimmed, '正在渲染 ' + mRenderFile[1] + '…');
           const mRemProj = trimmed.match(RE_SURFACE_PROJECT_BRANCH);
           if (mRemProj) {
-            return replaceTrimmed(raw, trimmed, (mRemProj[1] === 'Cloud' ? '云端' : '远程') + '项目 (' + mRemProj[2].trim() + ')');
+            return replaceTrimmed(raw, trimmed, (mRemProj[1] === 'Cloud' ? '雲端' : '遠端') + '專案 (' + mRemProj[2].trim() + ')');
           }
           const mReplCred = trimmed.match(RE_REPLACE_CRED_TITLE);
           if (mReplCred) {
-            const kindZh = mReplCred[1].toLowerCase() === 'secret' ? '密钥' : '环境变量';
-            return replaceTrimmed(raw, trimmed, '替换' + kindZh + '：' + mReplCred[2].trim());
+            const kindZh = mReplCred[1].toLowerCase() === 'secret' ? '金鑰' : '環境變數';
+            return replaceTrimmed(raw, trimmed, '替換' + kindZh + '：' + mReplCred[2].trim());
           }
           const mRelaunchFor = trimmed.match(RE_RELAUNCH_FOR);
           if (
@@ -984,15 +984,15 @@
             contextEl.closest &&
             contextEl.closest('[data-testid="computer-permissions-relaunch-hint"]')
           ) {
-            return replaceTrimmed(raw, trimmed, '为 ' + mRelaunchFor[2].trim() + ' 重新启动 ' + mRelaunchFor[1].trim());
+            return replaceTrimmed(raw, trimmed, '為 ' + mRelaunchFor[2].trim() + ' 重新啟動 ' + mRelaunchFor[1].trim());
           }
           const mRemRecent = trimmed.match(RE_REMOVE_FROM_RECENT);
           if (mRemRecent) {
-            return replaceTrimmed(raw, trimmed, '从最近记录移除 ' + mRemRecent[1].trim());
+            return replaceTrimmed(raw, trimmed, '從最近記錄移除 ' + mRemRecent[1].trim());
           }
           const mResets = trimmed.match(RE_RESETS_IN);
           if (mResets) {
-            return replaceTrimmed(raw, trimmed, formatCompactDurationZh(mResets[1]) + '后重置');
+            return replaceTrimmed(raw, trimmed, formatCompactDurationZh(mResets[1]) + '後重置');
           }
         }
         if (RE_EPHEMERAL_SUMMARY.test(trimmed)) {
@@ -1009,31 +1009,31 @@
         if (firstUpper === 'R') {
           const mRunFor = trimmed.match(RE_RUNNING_FOR);
           if (mRunFor) {
-            return replaceTrimmed(raw, trimmed, '已运行 ' + mRunFor[1]);
+            return replaceTrimmed(raw, trimmed, '已執行 ' + mRunFor[1]);
           }
           if (!isInHeaderOrBreadcrumb(contextEl)) {
             const mRunCmd = trimmed.match(RE_RUNNING_CMD);
-            if (mRunCmd) return replaceTrimmed(raw, trimmed, '正在运行 ' + mRunCmd[1]);
+            if (mRunCmd) return replaceTrimmed(raw, trimmed, '正在執行 ' + mRunCmd[1]);
           }
         }
       } else if (firstUpper === 'D') {
         const mDelEnt = trimmed.match(RE_DELETE_ENTITY);
         if (mDelEnt) {
-          const entMap = { project: '项目', workspace: '工作区', group: '分组', conversation: '对话' };
-          return replaceTrimmed(raw, trimmed, '删除' + (entMap[mDelEnt[1].toLowerCase()] || mDelEnt[1]));
+          const entMap = { project: '專案', workspace: '工作區', group: '分組', conversation: '對話' };
+          return replaceTrimmed(raw, trimmed, '刪除' + (entMap[mDelEnt[1].toLowerCase()] || mDelEnt[1]));
         }
         const mNamedD = trimmed.match(RE_NAMED_LIMIT_RESETS);
         if (mNamedD) {
           const pZh = NAMED_PERIOD_MAP[mNamedD[1].toLowerCase()] || mNamedD[1];
-          return replaceTrimmed(raw, trimmed, pZh + '限额，' + formatCompactDurationZh(mNamedD[2]) + '后重置');
+          return replaceTrimmed(raw, trimmed, pZh + '限額，' + formatCompactDurationZh(mNamedD[2]) + '後重置');
         }
         const mDelRecs = trimmed.match(RE_DELETED_RECORDINGS);
         if (mDelRecs) {
-          return replaceTrimmed(raw, trimmed, '已删除 ' + mDelRecs[1] + ' 条录音 (' + mDelRecs[2] + ')');
+          return replaceTrimmed(raw, trimmed, '已刪除 ' + mDelRecs[1] + ' 條錄音 (' + mDelRecs[2] + ')');
         }
         const mDlFile = trimmed.match(RE_SWARM_DOWNLOAD_FILE);
         if (mDlFile) {
-          return replaceTrimmed(raw, trimmed, '下载 ' + mDlFile[1]);
+          return replaceTrimmed(raw, trimmed, '下載 ' + mDlFile[1]);
         }
       } else if (firstUpper === 'V') {
         const mVerTxt = trimmed.match(RE_ARIA_VERSION);
@@ -1042,12 +1042,12 @@
         }
         const mVerBy = trimmed.match(RE_VERIFIED_BY);
         if (mVerBy && contextEl && contextEl.closest && contextEl.closest('[data-testid="computer-confirmation-card"]')) {
-          return replaceTrimmed(raw, trimmed, '已由 ' + mVerBy[1].trim() + ' 核验');
+          return replaceTrimmed(raw, trimmed, '已由 ' + mVerBy[1].trim() + ' 核驗');
         }
       } else if (firstUpper === 'U') {
         const mUpNext = trimmed.match(RE_SWARM_UP_NEXT);
         if (mUpNext) {
-          return replaceTrimmed(raw, trimmed, '接下来 · ' + mUpNext[1].trim());
+          return replaceTrimmed(raw, trimmed, '接下來 · ' + mUpNext[1].trim());
         }
         const mUpd = trimmed.match(RE_UPDATED_AT);
         if (mUpd) {
@@ -1055,11 +1055,11 @@
         }
         const mUploadLocal = trimmed.match(RE_UPLOAD_ALL_LOCAL);
         if (mUploadLocal) {
-          return replaceTrimmed(raw, trimmed, '上传全部本地技能 (' + mUploadLocal[1] + ')');
+          return replaceTrimmed(raw, trimmed, '上傳全部本機技能 (' + mUploadLocal[1] + ')');
         }
         const mUseBanked = trimmed.match(RE_USE_BANKED_RESET_LEFT);
         if (mUseBanked) {
-          return replaceTrimmed(raw, trimmed, '使用储存重置（剩余 ' + mUseBanked[1] + ' 次）');
+          return replaceTrimmed(raw, trimmed, '使用儲存重置（剩餘 ' + mUseBanked[1] + ' 次）');
         }
         const mUntrustPath = trimmed.match(RE_UNTRUST_PATH);
         if (mUntrustPath && contextEl && contextEl.closest && contextEl.closest('[data-testid="folder-untrust-btn"]')) {
@@ -1073,45 +1073,45 @@
       } else if (firstUpper === 'Y') {
         const mPlan = trimmed.match(RE_YOUR_PLAN);
         if (mPlan) {
-          return replaceTrimmed(raw, trimmed, '当前套餐：' + mPlan[1].trim());
+          return replaceTrimmed(raw, trimmed, '目前套餐：' + mPlan[1].trim());
         }
         const mUsed = trimmed.match(RE_USED_LIMIT);
         if (mUsed) {
           const degreeMap = { some: '部分', all: '全部', most: '大部分' };
-          const typeMap = { weekly: '每周', '5-hour': '5 小时', 'five-hour': '5 小时', daily: '每日' };
+          const typeMap = { weekly: '每週', '5-hour': '5 小時', 'five-hour': '5 小時', daily: '每日' };
           const degree = degreeMap[mUsed[1].toLowerCase()] || mUsed[1];
           const type = typeMap[mUsed[2].toLowerCase()] || mUsed[2];
           const timeStr = mUsed[3]
             .replace(/\.$/, '')
             .replace(/(\d+)\s*days?/gi, '$1 天')
-            .replace(/(\d+)\s*hours?/gi, '$1 小时')
-            .replace(/(\d+)\s*minutes?/gi, '$1 分钟')
+            .replace(/(\d+)\s*hours?/gi, '$1 小時')
+            .replace(/(\d+)\s*minutes?/gi, '$1 分鐘')
             .replace(/(\d+)\s*seconds?/gi, '$1 秒')
             .replace(/,\s*/g, ' ')
             .trim();
-          return replaceTrimmed(raw, trimmed, '您已消耗' + degree + type + '额度，将在 ' + timeStr + ' 后完全重置。');
+          return replaceTrimmed(raw, trimmed, '您已消耗' + degree + type + '額度，將在 ' + timeStr + ' 後完全重置。');
         }
         const mNotUsed = trimmed.match(RE_NOT_USED_LIMIT);
         if (mNotUsed) {
-          const typeMap = { weekly: '每周', '5-hour': '5 小时', 'five-hour': '5 小时', daily: '每日' };
+          const typeMap = { weekly: '每週', '5-hour': '5 小時', 'five-hour': '5 小時', daily: '每日' };
           const type = typeMap[mNotUsed[1].toLowerCase()] || mNotUsed[1];
-          return replaceTrimmed(raw, trimmed, '您尚未消耗任何' + type + '额度。');
+          return replaceTrimmed(raw, trimmed, '您尚未消耗任何' + type + '額度。');
         }
         const mQuotaY = translateQuotaExhaustedZh(trimmed);
         if (mQuotaY) return replaceTrimmed(raw, trimmed, mQuotaY);
       } else if (firstUpper === 'A') {
         const mCred = trimmed.match(RE_AVAILABLE_AI_CREDITS);
         if (mCred) {
-          return replaceTrimmed(raw, trimmed, '可用 AI 点数：' + mCred[1].trim());
+          return replaceTrimmed(raw, trimmed, '可用 AI 點數：' + mCred[1].trim());
         }
         const mAlwaysAllow = trimmed.match(RE_ALWAYS_ALLOW_APP);
         if (mAlwaysAllow) {
-          return replaceTrimmed(raw, trimmed, '始终允许 ' + mAlwaysAllow[1].trim() + '（删除或发送前仍会询问）');
+          return replaceTrimmed(raw, trimmed, '始終允許 ' + mAlwaysAllow[1].trim() + '（刪除或傳送前仍會詢問）');
         }
         const mAddCred = trimmed.match(RE_ADD_CRED_TITLE);
         if (mAddCred) {
-          const kindZh = mAddCred[1].toLowerCase() === 'network secret' ? '网络密钥' : '环境变量';
-          return replaceTrimmed(raw, trimmed, '添加' + kindZh + '：' + mAddCred[2].trim());
+          const kindZh = mAddCred[1].toLowerCase() === 'network secret' ? '網路金鑰' : '環境變數';
+          return replaceTrimmed(raw, trimmed, '新增' + kindZh + '：' + mAddCred[2].trim());
         }
       }
 
@@ -1119,7 +1119,7 @@
         const mSideStart = trimmed.match(RE_STARTED_SIDE_QUOTE);
         if (mSideStart) {
           const quote = mSideStart[2].trim();
-          const zh = mSideStart[1] === 'during' ? '发起于「' + quote + '」期间' : '发起自「' + quote + '」';
+          const zh = mSideStart[1] === 'during' ? '發起於「' + quote + '」期間' : '發起自「' + quote + '」';
           return replaceTrimmed(raw, trimmed, zh);
         }
       }
@@ -1127,13 +1127,13 @@
       if (trimmed.length < 40 && firstUpper === 'E') {
         const mExit = trimmed.match(RE_EXITED_CODE_ONLY);
         if (mExit) {
-          return replaceTrimmed(raw, trimmed, '退出码 ' + mExit[1] + (mExit[2] ? '。' : ''));
+          return replaceTrimmed(raw, trimmed, '退出碼 ' + mExit[1] + (mExit[2] ? '。' : ''));
         }
       }
       if (trimmed.length < 240 && trimmed.includes('Exited with code')) {
         const mSumExit = trimmed.match(RE_SUMMARY_EXITED_CODE);
         if (mSumExit) {
-          return replaceTrimmed(raw, trimmed, mSumExit[1].trim() + ' · 退出码 ' + mSumExit[2]);
+          return replaceTrimmed(raw, trimmed, mSumExit[1].trim() + ' · 退出碼 ' + mSumExit[2]);
         }
       }
 
@@ -1143,14 +1143,14 @@
           const base = trimmed.replace(RE_SUFFIX_DEFAULT, '').trim();
           if (base) {
             const baseZh = resolveContextualDictTranslation(base, contextEl, lookupRawDict(base), false) || base;
-            return replaceTrimmed(raw, trimmed, baseZh + '（默认）');
+            return replaceTrimmed(raw, trimmed, baseZh + '（預設）');
           }
         }
         if (RE_SUFFIX_EXPERIMENTAL.test(trimmed)) {
           const base = trimmed.replace(RE_SUFFIX_EXPERIMENTAL, '').trim();
           if (base) {
             const baseZh = resolveContextualDictTranslation(base, contextEl, lookupRawDict(base), false) || base;
-            return replaceTrimmed(raw, trimmed, baseZh + '（实验性）');
+            return replaceTrimmed(raw, trimmed, baseZh + '（實驗性）');
           }
         }
       }
@@ -1158,14 +1158,14 @@
         const mModLim = trimmed.match(RE_MODEL_NAMED_LIMIT);
         if (mModLim) {
           const pZh = NAMED_PERIOD_MAP[mModLim[2].toLowerCase()] || mModLim[2];
-          return replaceTrimmed(raw, trimmed, mModLim[1].trim() + ' ' + pZh + '限额');
+          return replaceTrimmed(raw, trimmed, mModLim[1].trim() + ' ' + pZh + '限額');
         }
       }
 
       return null;
     }
 
-    // 拦截翻译 Electron 原生右键菜单（window.electronNative.showContextMenu 传入前由 ogb/mgb .map 构造的菜单描述符）
+    // 攔截翻譯 Electron 原生右鍵選單（window.electronNative.showContextMenu 傳入前由 ogb/mgb .map 構造的選單描述符）
     const origArrayMap =
       typeof window.__ag_orig_array_map === 'function' && !window.__ag_orig_array_map.__agPatchedArrayMap
         ? window.__ag_orig_array_map
@@ -1193,8 +1193,8 @@
     function translateNativeMenuItemLabel(rawLabel, itemId) {
       if (!rawLabel || typeof rawLabel !== 'string') return rawLabel;
       if (itemId && SKIP_NATIVE_MENU_ID_RE.test(String(itemId))) return rawLabel;
-      if (itemId === 'pin' && rawLabel === 'Pin') return '置顶';
-      if (itemId === 'pin' && rawLabel === 'Unpin') return '取消置顶';
+      if (itemId === 'pin' && rawLabel === 'Pin') return '釘選';
+      if (itemId === 'pin' && rawLabel === 'Unpin') return '取消釘選';
       const next = computeTextTranslation(rawLabel, null);
       return typeof next === 'string' ? next : rawLabel;
     }
@@ -1324,63 +1324,63 @@
             noteZh = '（' + noteHit + '）';
           }
         }
-        if (mName === 'Select model') return '模型，当前：选择模型' + noteZh;
-        return '模型，当前：' + mName + noteZh;
+        if (mName === 'Select model') return '模型，目前：選擇模型' + noteZh;
+        return '模型，目前：' + mName + noteZh;
       }
       const lookupPerm = (s) => {
-        if (s && s.toLowerCase() === 'default') return '敏感确认 (Default)';
+        if (s && s.toLowerCase() === 'default') return '敏感確認 (Default)';
         return lookupRawDict(s) || DICT[s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()] || s;
       };
       const mPermSel = atrim.match(RE_ARIA_PERM_SEL);
       if (mPermSel) {
         const pMode = mPermSel[1].trim();
-        return '权限模式，当前：' + lookupPerm(pMode);
+        return '許可權模式，目前：' + lookupPerm(pMode);
       }
       const mPermFixed = atrim.match(RE_ARIA_PERM_FIXED);
       if (mPermFixed) {
         const pMode = mPermFixed[1].trim();
         const rawNote = (mPermFixed[2] || mPermFixed[3] || '').trim();
         if (!rawNote) {
-          return '权限模式：' + lookupPerm(pMode);
+          return '許可權模式：' + lookupPerm(pMode);
         }
         const mappedNote =
           rawNote.toLowerCase() === 'cannot be changed mid-conversation'
-            ? '会话中途无法更改'
+            ? '會話中途無法更改'
             : lookupRawDict(rawNote) || computeTextTranslation(rawNote, el) || rawNote;
-        return '权限模式：' + lookupPerm(pMode) + '（' + mappedNote + '）';
+        return '許可權模式：' + lookupPerm(pMode) + '（' + mappedNote + '）';
       }
       const mTurn = atrim.match(RE_ARIA_TURN);
       if (mTurn) {
         if (mTurn[3] && mTurn[4]) {
-          return '第 ' + mTurn[3] + ' / ' + mTurn[4] + ' 轮对话';
+          return '第 ' + mTurn[3] + ' / ' + mTurn[4] + ' 輪對話';
         }
-        const roleZh = mTurn[2].toLowerCase() === 'user' ? '用户' : '智能体';
-        return '第 ' + mTurn[1] + ' 轮对话（' + roleZh + '）';
+        const roleZh = mTurn[2].toLowerCase() === 'user' ? '使用者' : '代理';
+        return '第 ' + mTurn[1] + ' 輪對話（' + roleZh + '）';
       }
       const mOlder = atrim.match(RE_ARIA_LOAD_OLDER);
       if (mOlder) {
         if (mOlder[2] && mOlder[3]) {
-          return '加载更早的消息（当前显示 ' + mOlder[2] + ' / ' + mOlder[3] + '）';
+          return '載入更早的訊息（目前顯示 ' + mOlder[2] + ' / ' + mOlder[3] + '）';
         }
-        return '加载更早的 ' + mOlder[1] + ' 轮对话';
+        return '載入更早的 ' + mOlder[1] + ' 輪對話';
       }
       const mBranch = atrim.match(RE_ARIA_BRANCH);
       if (mBranch) {
         const bName = mBranch[1].trim();
-        return '分支，当前：' + (bName === 'Select branch' ? '选择分支' : bName);
+        return '分支，目前：' + (bName === 'Select branch' ? '選擇分支' : bName);
       }
       const mProj = atrim.match(RE_ARIA_PROJECT);
       if (mProj) {
         const pName = mProj[1].trim();
-        return '选择项目，当前：' + (pName === 'No project' || pName === 'No Project' ? '未关联项目' : pName);
+        return '選擇專案，目前：' + (pName === 'No project' || pName === 'No Project' ? '未關聯專案' : pName);
       }
       const mLoc = atrim.match(RE_ARIA_LOCATION);
       if (mLoc) {
         const locName = mLoc[1].trim();
         const locLow = locName.toLowerCase();
         const mappedLoc =
-          locLow === 'this computer' ? '本机' : locLow === 'cloud' ? '云端' : locLow === 'remote' ? '远程' : lookupRawDict(locName) || locName;
-        return '智能体运行位置，当前：' + mappedLoc;
+          locLow === 'this computer' ? '本機' : locLow === 'cloud' ? '雲端' : locLow === 'remote' ? '遠端' : lookupRawDict(locName) || locName;
+        return '代理執行位置，目前：' + mappedLoc;
       }
       const mVer = atrim.match(RE_ARIA_VERSION);
       if (mVer) {
@@ -1586,7 +1586,7 @@
   } else {
     restoreNativeArrayMap();
     if (document.body) {
-      // 若用户在配置中关闭了 i18n 模块，实时将已翻译的文本与属性还原为原始英文
+      // 若使用者在配置中關閉了 i18n 模組，即時將已翻譯的文本與屬性還原為原始英文
       restoreAllTranslations(document.body);
       i18nInitialScanDone = true;
     }

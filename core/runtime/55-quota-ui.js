@@ -40,11 +40,11 @@
 
   function formatPoolTitle(displayName, isZh) {
     const raw = String(displayName || '').trim();
-    if (!raw) return isZh ? '模型额度' : 'Model Quota';
+    if (!raw) return isZh ? '模型額度' : 'Model Quota';
     if (!isZh) return raw;
     if (/^gemini\s+models?$/i.test(raw)) return 'Gemini 模型';
-    if (/^claude\s+and\s+gpt\s+models?$/i.test(raw)) return 'Claude 与 GPT 模型';
-    return raw.replace(/\s+and\s+/gi, ' 与 ').replace(/\s+models?$/i, ' 模型');
+    if (/^claude\s+and\s+gpt\s+models?$/i.test(raw)) return 'Claude 與 GPT 模型';
+    return raw.replace(/\s+and\s+/gi, ' 與 ').replace(/\s+models?$/i, ' 模型');
   }
 
   function extractGroupModelNames(description) {
@@ -330,9 +330,9 @@
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       if (isZh) {
-        if (h > 0 && m > 0) return h + ' 小时 ' + m + ' 分后';
-        if (h > 0) return h + ' 小时后';
-        return m + ' 分钟后';
+        if (h > 0 && m > 0) return h + ' 小時 ' + m + ' 分後';
+        if (h > 0) return h + ' 小時後';
+        return m + ' 分鐘後';
       }
       if (h > 0 && m > 0) return 'in ' + h + 'h ' + m + 'm';
       if (h > 0) return 'in ' + h + 'h';
@@ -342,7 +342,7 @@
     const hh = String(d.getHours()).padStart(2, '0');
     const mm = String(d.getMinutes()).padStart(2, '0');
     if (diffMs < 7 * 24 * 3600 * 1000) {
-      const zhDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const zhDays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
       const enDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const wd = (isZh ? zhDays : enDays)[d.getDay()];
       return wd + ' ' + hh + ':' + mm;
@@ -383,7 +383,7 @@
     if (!bucket) return '';
     const frac = Number(bucket.remainingFraction);
     if (Number.isFinite(frac) && frac >= 0.9999) {
-      return isZh ? '满额' : 'Full';
+      return isZh ? '滿額' : 'Full';
     }
     if (!Number.isFinite(bucket.resetMs) || bucket.resetMs <= 0) return '—';
     const diffMs = bucket.resetMs - nowMs;
@@ -394,8 +394,8 @@
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       const hhmm = h + ':' + String(m).padStart(2, '0');
-      if (compact) return isZh ? hhmm + ' 后' : hhmm;
-      return isZh ? hhmm + ' 后重置' : 'resets ' + hhmm;
+      if (compact) return isZh ? hhmm + ' 後' : hhmm;
+      return isZh ? hhmm + ' 後重置' : 'resets ' + hhmm;
     }
     const detail = formatQuotaResetDetail(bucket.resetMs, bucket.remainingFraction, isZh, nowMs);
     if (detail === '—') return '—';
@@ -802,7 +802,7 @@
       function bucketDisabledAttr(b, isZh) {
         if (!b || !b.disabled) return '';
         const tip = isZh
-          ? '周限额已耗尽，当前窗口暂不生效'
+          ? '周限額已耗盡，目前視窗暫不生效'
           : b.disabledReason || 'Paused while weekly limit is reached';
         return ' data-disabled="true" title="' + escHtml(tip) + '"';
       }
@@ -825,7 +825,7 @@
           escHtml(group.shortLabel) +
           '</span>' +
           '<span class="ag-quota-badge">' +
-          (isZh ? '当前' : 'Active') +
+          (isZh ? '目前' : 'Active') +
           '</span>' +
           (modelShort
             ? '<span class="ag-quota-hd-model"' +
@@ -1131,7 +1131,7 @@
           .join('');
         return (
           '<span class="ag-quota-badge">' +
-          (isZh ? '当前' : 'Active') +
+          (isZh ? '目前' : 'Active') +
           '</span><span class="ag-quota-tt-name">' +
           escHtml(active.shortLabel) +
           '</span>' +
@@ -1227,10 +1227,10 @@
           'title',
           MODULES.usageAnalytics
             ? isZh
-              ? '点击打开用量与分析'
+              ? '點選開啟用量與分析'
               : 'Click to open Usage & Analytics'
             : isZh
-            ? '点击立即刷新额度'
+            ? '點選立即重新整理額度'
             : 'Click to refresh quota'
         );
         el.innerHTML = buildMainQuotaHtml(lastGroups, activeIdx, currentStyle, otherStyle, modelLabel, isZh, nowMs);

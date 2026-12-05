@@ -65,16 +65,16 @@ function loadActivityPureHelpers() {
 
 test('stripMarkdownToPreview cleans markdown formatting while preserving identifiers and CJK', () => {
   const md = [
-    '### 一、清理结果总览',
+    '### 一、清理結果總覽',
     '',
-    '- 已完成 `/nfs100/caixiang/claude_code` 下所有 **H3 / Flex** 清理，详情见 [report.md](file:///tmp/report.md)。',
+    '- 已完成 `/nfs100/caixiang/claude_code` 下所有 **H3 / Flex** 清理，詳情見 [report.md](file:///tmp/report.md)。',
     '```bash',
     'rm -rf /tmp/unused',
     '```',
-    '> 下一步建议验证 `claude_code` 工作区。'
+    '> 下一步建議驗證 `claude_code` 工作區。'
   ].join('\n');
   const out = stripMarkdownToPreview(md, 200);
-  assert.ok(out.includes('一、清理结果总览'));
+  assert.ok(out.includes('一、清理結果總覽'));
   assert.ok(out.includes('claude_code'), 'snake_case identifier underscores must be preserved');
   assert.ok(out.includes('report.md'));
   assert.ok(!out.includes('file:///tmp/report.md'), 'markdown link URLs should be stripped');
@@ -86,7 +86,7 @@ test('stripMarkdownToPreview cleans markdown formatting while preserving identif
   assert.equal(stripMarkdownToPreview(codeOnly, 100), 'console.log("hello world");');
 
   // Truncation with ellipsis
-  const longText = '测试字符'.repeat(80);
+  const longText = '測試字元'.repeat(80);
   const clipped = stripMarkdownToPreview(longText, 20);
   assert.equal(Array.from(clipped).length, 21);
   assert.ok(clipped.endsWith('…'));
@@ -194,7 +194,7 @@ test('Activity view pure helpers enforce Codex 4-tier priority sorting, 7-day gr
   );
   assert.equal(
     h.extractActivityWorkspaceLabel({ trajectoryMetadata: { projectId: 'outside-of-project' } }, {}, true),
-    '项目外'
+    '專案外'
   );
   assert.equal(
     h.extractActivityWorkspaceLabel({ trajectoryMetadata: { projectId: 'p1' } }, { p1: 'swarm/board' }, false),
@@ -461,7 +461,7 @@ test('Assembled activity-view runtime mounts toggle button, handles Opt+Cmd+U, r
       },
       summaries: {
         [cidUnread]: {
-          summary: '排查 Antigravity Prompt 提议功能',
+          summary: '排查 Antigravity Prompt 提議功能',
           status: 1,
           notFullyIdle: false,
           hasActivity: false,
@@ -470,7 +470,7 @@ test('Assembled activity-view runtime mounts toggle button, handles Opt+Cmd+U, r
           trajectoryMetadata: { projectId: 'p-1', workspaceUris: [] }
         },
         [cidToday]: {
-          summary: '排查 W&B 链接问题',
+          summary: '排查 W&B 連結問題',
           status: 1,
           notFullyIdle: false,
           hasActivity: false,
@@ -642,7 +642,7 @@ test('Assembled activity-view runtime mounts toggle button, handles Opt+Cmd+U, r
   const panel = elementsById.get('ag-activity-view');
   assert.ok(panel, 'Activity View panel should be mounted in conversation list parent');
   assert.ok(panel.innerHTML.includes('Priority'), 'Priority section header must render');
-  assert.ok(panel.innerHTML.includes('排查 Antigravity Prompt 提议功能'));
+  assert.ok(panel.innerHTML.includes('排查 Antigravity Prompt 提議功能'));
   assert.ok(panel.innerHTML.includes('ag-av-fallback'), 'Cards without previews yet should show workspace folder fallback');
   assert.ok(panel.innerHTML.includes('claude_code'));
   assert.equal(previewRequests.length, 1, 'Opening Activity View should request previews from daemon');
@@ -651,11 +651,11 @@ test('Assembled activity-view runtime mounts toggle button, handles Opt+Cmd+U, r
   sandbox.__ag_on_activity_previews(previewRequests[0].reqId, {
     ok: true,
     previews: {
-      [cidUnread]: { text: '用 Computer Use 实测后，agy not found 已经消失。', hasError: false, sig: '1:1' },
+      [cidUnread]: { text: '用 Computer Use 實測後，agy not found 已經消失。', hasError: false, sig: '1:1' },
       [cidToday]: { text: '', hasError: false, sig: '1:1' }
     }
   });
-  assert.ok(panel.innerHTML.includes('用 Computer Use 实测后，agy not found 已经消失。'));
+  assert.ok(panel.innerHTML.includes('用 Computer Use 實測後，agy not found 已經消失。'));
   assert.ok(panel.innerHTML.includes('ag-av-preview'));
   assert.ok(panel.innerHTML.includes('ag-av-fallback'));
 
@@ -810,7 +810,7 @@ test('75-settings-ui includes bilingual Sidebar Activity View toggle switch', ()
   const src = fs.readFileSync(path.join(ROOT_DIR, 'core', 'runtime', '75-settings-ui.js'), 'utf8');
   assert.ok(src.includes('data-bind-mod="activityView"'));
   assert.ok(src.includes('Sidebar Activity View'));
-  assert.ok(src.includes('侧栏活动视图'));
+  assert.ok(src.includes('側欄活動檢視'));
 });
 
 test('Updating activityView filter prefs preserves cachedPatchVersion (zero-reinjection) while updating boot script, and activityView defaults to false (Opt-in)', () => {
@@ -877,13 +877,13 @@ test('extractLatestMessagePreviewFromDb handles >12 consecutive tool-only planne
     const ins = db.prepare(
       'INSERT INTO steps (idx, step_type, status, error_details, step_payload) VALUES (?, ?, ?, ?, ?)'
     );
-    ins.run(0, 15, 3, null, makePlannerStepPayload({ modifiedResponse: '每月赠送 \\$100 API 额度，详见 **docs**。' }));
+    ins.run(0, 15, 3, null, makePlannerStepPayload({ modifiedResponse: '每月贈送 \\$100 API 額度，詳見 **docs**。' }));
     // Insert 20 consecutive thought/tool-only planner steps after idx=0 (previously missed by LIMIT 12)
     for (let i = 1; i <= 20; i++) {
       ins.run(i, 15, 3, null, makePlannerStepPayload({ thought: `tool step ${i}` }));
     }
     const res = extractLatestMessagePreviewFromDb(db);
-    assert.equal(res.text, '每月赠送 $100 API 额度，详见 docs。');
+    assert.equal(res.text, '每月贈送 $100 API 額度，詳見 docs。');
     assert.equal(res.hasError, false);
     db.close();
   } finally {
@@ -1180,7 +1180,7 @@ test('Regression: serverUnread mark-as-read, showPriority=false mark-all-read, c
   sandbox.__ag_set_activity_view_open(true);
   const panel = elementsById.get('ag-activity-view');
   assert.ok(panel.innerHTML.includes('今天'), 'Chinese Today heading should render when modules.i18n is true');
-  assert.ok(panel.innerHTML.includes('项目外'), 'Chinese Outside of Project label should render');
+  assert.ok(panel.innerHTML.includes('專案外'), 'Chinese Outside of Project label should render');
   assert.ok(panel.innerHTML.includes('data-unread="true"'), 'serverUnread chat should render as unread');
 
   // 2. With showPriority: false, Mark all as read must STILL be enabled and clear serverUnread!
@@ -1188,7 +1188,7 @@ test('Regression: serverUnread mark-as-read, showPriority=false mark-all-read, c
     target: { closest: (sel) => (sel === '#ag-activity-options-btn' ? makeEl('button', 'ag-activity-options-btn') : null) }
   });
   const optMenu = elementsById.get('ag-activity-options-menu');
-  assert.ok(optMenu.innerHTML.includes('全部标为已读'));
+  assert.ok(optMenu.innerHTML.includes('全部標為已讀'));
   assert.ok(!optMenu.innerHTML.includes('data-av-act="mark-all-read" disabled'), 'Mark all as read must not be disabled when eligible unread chats exist');
 
   optMenu.dispatch('click', {
@@ -1245,7 +1245,7 @@ test('Regression: serverUnread mark-as-read, showPriority=false mark-all-read, c
 
   // 5. Tooltip mouseout into a child element of the button must NOT hide the tooltip
   const fakeOptBtn = makeEl('button', 'ag-activity-options-btn');
-  fakeOptBtn.setAttribute('data-av-tip', '活动视图选项');
+  fakeOptBtn.setAttribute('data-av-tip', '活動檢視選項');
   const fakeSvgChild = makeEl('svg');
   fakeOptBtn.appendChild(fakeSvgChild);
   panel.dispatch('mouseover', {

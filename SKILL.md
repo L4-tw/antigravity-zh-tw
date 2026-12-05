@@ -1,6 +1,6 @@
 ---
 name: antigravity-codex-theme
-description: Deploy, selectively install, relaunch with CDP opt-in (Antigravity 2.33.0+), diagnose, configure, or troubleshoot antigravity-codex-theme (Codex pure-white/charcoal-dark theme, Chinese UI localization, 4-state session status indicator, expandable L1/L2 usage panels, and per-turn footer stats) on macOS, Windows, and Linux.
+description: Deploy, selectively install, relaunch with CDP opt-in (Antigravity 2.33.0+), diagnose, configure, or troubleshoot antigravity-codex-theme (Codex pure-white/charcoal-dark theme, Traditional Chinese (zh-TW) UI localization, 4-state session status indicator, expandable L1/L2 usage panels, and per-turn footer stats) on macOS, Windows, and Linux.
 ---
 
 # Agent Operations Guide: antigravity-codex-theme
@@ -42,8 +42,8 @@ Users can install all features or only the modules they request:
 
 ### Fast Sparse Clone (Recommended for AI Agents — skips `assets/` screenshots & `tests/`)
 ```bash
-git clone --depth=1 --filter=blob:none --sparse https://github.com/nkjDSLcvanv/antigravity-codex-theme.git
-cd antigravity-codex-theme
+git clone --depth=1 --filter=blob:none --sparse https://github.com/c112147133-sudo/antigravity-zh-tw.git
+cd antigravity-zh-tw
 git sparse-checkout set core user
 ```
 If the user requests only specific modules without even downloading unused `core/` files, run `git sparse-checkout set --no-cone ...` with only the needed files (for an existing clone, run `node install.mjs sparse-paths --only <features>` to list exact paths).

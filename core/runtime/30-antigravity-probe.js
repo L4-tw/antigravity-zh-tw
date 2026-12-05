@@ -8,21 +8,21 @@
     if (!s) return '';
     s = s
       .replace(/^(?:Select model|Model(?:\s+selector)?)(?:,\s*current)?:\s*/i, '')
-      .replace(/^模型(?:选择器)?(?:[，,]\s*当前)?[：:]\s*/, '')
+      .replace(/^模型(?:選擇器)?(?:[，,]\s*目前)?[：:]\s*/, '')
       .trim();
     s = s
       .replace(/\.\s+(?:Applies\s+to|Model\s+cannot|Cannot\s+be|Disabled|Locked)[\s\S]*$/i, '')
-      .replace(/[。.]\s*(?:适用于|智能体运行期间|会话中途无法)[\s\S]*$/, '')
+      .replace(/[。.]\s*(?:適用於|代理執行期間|會話中途無法)[\s\S]*$/, '')
       .replace(/,\s*(?:Model\s+cannot\s+be\s+changed|Cannot\s+be\s+changed|Disabled|Locked)[\s\S]*$/i, '')
       .replace(
-        /\s*[（(]\s*(?:Model\s+cannot\s+be\s+changed|Cannot\s+be\s+changed|智能体运行期间无法切换模型|会话中途无法更改)[^）)]*[）)]\s*$/i,
+        /\s*[（(]\s*(?:Model\s+cannot\s+be\s+changed|Cannot\s+be\s+changed|代理執行期間無法切換模型|會話中途無法更改)[^）)]*[）)]\s*$/i,
         ''
       )
       .replace(/\s*,\s*[^,]+$/i, (m) =>
-        /(?:cannot|while|running|disabled|locked|unavailable|无法|运行期间)/i.test(m) ? '' : m
+        /(?:cannot|while|running|disabled|locked|unavailable|無法|執行期間)/i.test(m) ? '' : m
       )
       .trim();
-    if (/^(?:Select model|选择模型)$/i.test(s)) return '';
+    if (/^(?:Select model|選擇模型)$/i.test(s)) return '';
     return s;
   }
 
@@ -56,7 +56,7 @@
   function selectBestLoadingText(texts) {
     const list = (Array.isArray(texts) ? texts : []).map((t) => String(t || '').trim()).filter(Boolean);
     return (
-      list.find((t) => /(?:retrying|Model unavailable|attempt\s*\d+\/\d+|重试|暂不可用|不可用)/i.test(t)) ||
+      list.find((t) => /(?:retrying|Model unavailable|attempt\s*\d+\/\d+|重試|暫不可用|不可用)/i.test(t)) ||
       list[0] ||
       ''
     );

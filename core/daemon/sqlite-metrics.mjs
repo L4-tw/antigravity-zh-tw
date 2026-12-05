@@ -388,10 +388,10 @@ export function createMetricsReader({ getDatabaseSync, getConfig }) {
                 .replace(/[^\x20-\x7e\u4e00-\u9fff]+/g, ' ')
                 .trim()
                 .slice(0, 180)
-            : '步骤执行失败 (ERROR)';
+            : '步驟執行失敗 (ERROR)';
           if (!isCancelText(rawDetail)) stepErrMsg = rawDetail;
         } else if (step17TailActive) {
-          stepErrMsg = step17Msg || 'API 调用失败 (ERROR_MESSAGE)';
+          stepErrMsg = step17Msg || 'API 呼叫失敗 (ERROR_MESSAGE)';
         }
       }
 
@@ -426,14 +426,14 @@ export function createMetricsReader({ getDatabaseSync, getConfig }) {
           : 'ag-ctx-pending-dot ag-dot-idle';
       const statusTitle =
         statusLevel === 'error'
-          ? `会话状态：异常 · ${lastErrorMsg.slice(0, 120)}`
+          ? `工作階段狀態：異常 · ${lastErrorMsg.slice(0, 120)}`
           : statusLevel === 'retrying'
-          ? `会话状态：等待或重试（第 ${pendingRetryCount} 次${pendingRetryReason ? `：${pendingRetryReason.slice(0, 100)}` : ''}）`
+          ? `工作階段狀態：等待或重試（第 ${pendingRetryCount} 次${pendingRetryReason ? `：${pendingRetryReason.slice(0, 100)}` : ''}）`
           : compactingNow
-          ? '会话状态：执行中 · 上下文压缩中…'
+          ? '工作階段狀態：執行中 · 上下文壓縮中…'
           : generatingPending
-          ? '会话状态：执行中 · 新一步执行中'
-          : '会话状态：就绪 · 悬停或点击查看统计';
+          ? '工作階段狀態：執行中 · 新步驟執行中'
+          : '工作階段狀態：就緒 · 游標停留或點擊檢視統計';
       const safeDotTitle = statusTitle.replace(/"/g, '&quot;');
       const statusDotHtml = `<span class="${statusDotClass}" aria-label="${safeDotTitle}"></span>`;
 

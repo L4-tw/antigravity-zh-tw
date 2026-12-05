@@ -350,7 +350,7 @@ test('host selector switches the analytics query and keeps local chat links and 
   const pane = h.document.getElementById('ag-analytics-pane');
   const localRequest = h.requests.at(-1);
   assert.equal(localRequest.host, '');
-  assert.match(pane.innerHTML, /<option value="">本机<\/option>/);
+  assert.match(pane.innerHTML, /<option value="">本機<\/option>/);
   assert.match(pane.innerHTML, /<option value="node033">node033<\/option>/);
 
   const select = pane.appendChild(new Element('select'));
@@ -362,17 +362,17 @@ test('host selector switches the analytics query and keeps local chat links and 
   h.sandbox.__ag_on_usage_analytics(localRequest.reqId, result());
   h.sandbox.__ag_on_usage_analytics(remoteRequest.reqId, result());
   await flush();
-  assert.match(pane.innerHTML, /对话 035704af/);
+  assert.match(pane.innerHTML, /對話 035704af/);
   assert.match(pane.innerHTML, /<option value="proj">Moonshot<\/option>/);
   assert.match(pane.innerHTML, /data-ua-value="project:proj"[^>]*><span class="ag-ua-d-l">.*?title="Moonshot">Moonshot/);
-  assert.match(pane.innerHTML, /Moonshot · 对话 035704af/);
+  assert.match(pane.innerHTML, /Moonshot · 對話 035704af/);
   assert.doesNotMatch(pane.innerHTML, /ag-ua-quota-strip|Plan the migration/);
 
   const expand = pane.appendChild(new Element('button'));
   expand.setAttribute('data-ua-action', 'expand-log');
   expand.setAttribute('data-ua-value', result().logs.items[0].id);
   expand.click();
-  assert.match(pane.innerHTML, /只看此对话请求/);
+  assert.match(pane.innerHTML, /只看此對話請求/);
   assert.doesNotMatch(pane.innerHTML, /data-ua-action="open"/);
 
   select.value = '';
@@ -440,7 +440,7 @@ test('clicking sidebar #ag-quota directly opens Analytics from a closed Settings
   assert.ok(snapshot.fetchedAtMs > 0);
   const quota = h.document.getElementById('ag-quota');
   assert.doesNotMatch(quota.innerHTML, /ag-quota-analytics-wrap|ag-quota-analytics/);
-  assert.equal(quota.getAttribute('title'), '点击打开用量与分析');
+  assert.equal(quota.getAttribute('title'), '點選開啟用量與分析');
   quota.click();
   assert.equal(h.dialog.getAttribute('data-ag-analytics-open'), '1');
   assert.ok(h.requests.length);
@@ -517,10 +517,10 @@ test('v7 single-page UI renders 5 KPIs, quota strip, trend/heatmap toggles, 4 do
   await reply();
 
   // 5 KPI cards, quota strip (active Claude first with paused 5h + 0% 7d), trend chart, heatmap, 4 donuts, request logs
-  for (const token of ['总 Token', '输入 Token', '输出 Token', '缓存 Token', '缓存命中率', '5 小时 (暂停)', '每日趋势', '分时活跃', '模型分布', '项目分布', '推理强度分布', 'Token 构成', '详细记录', 'Moonshot', 'Plan the migration', '429']) {
+  for (const token of ['總 Token', '輸入 Token', '輸出 Token', '快取 Token', '快取命中率', '5 小時 (暫停)', '每日趨勢', '分時活躍', '模型分佈', '專案分佈', '推理強度分佈', 'Token 構成', '詳細記錄', 'Moonshot', 'Plan the migration', '429']) {
     assert.ok(pane.innerHTML.includes(token), 'Pane includes ' + token);
   }
-  assert.ok(pane.innerHTML.indexOf('Claude 与 GPT 模型') < pane.innerHTML.indexOf('Gemini 模型'));
+  assert.ok(pane.innerHTML.indexOf('Claude 與 GPT 模型') < pane.innerHTML.indexOf('Gemini 模型'));
 
   // Toggle trend metric to Speed (tok/s) & verify thinking absolute + percentage KPI
   assert.match(pane.innerHTML, /含思考 8 \(27%\)/);
@@ -530,7 +530,7 @@ test('v7 single-page UI renders 5 KPIs, quota strip, trend/heatmap toggles, 4 do
 
   // Toggle heatmap hourly -> calendar & pin a day
   control(pane, 'data-ua-action', 'hm-mode', 'calendar');
-  assert.match(pane.innerHTML, /日历活跃/);
+  assert.match(pane.innerHTML, /日曆活躍/);
   control(pane, 'data-ua-action', 'day', day);
   assert.equal(h.requests.at(-1).selectedDay, day);
   await reply();
@@ -662,7 +662,7 @@ test('degraded scanStats.failedDbs renders explicit notices and caches Fiber sto
     scanStats: { totalDbs: 5, parsedDbs: 0, cachedDbs: 0, failedDbs: 5, scanMs: 12 }
   });
   await flush();
-  assert.match(pane.innerHTML, /未能解析本地会话数据库（5\/5）/);
+  assert.match(pane.innerHTML, /未能解析本機會話資料庫（5\/5）/);
 
   // 2. Partial DB failure -> renders non-blocking banner alongside KPIs
   const origQuery = h.document.querySelector.bind(h.document);
@@ -677,7 +677,7 @@ test('degraded scanStats.failedDbs renders explicit notices and caches Fiber sto
     scanStats: { totalDbs: 5, parsedDbs: 4, cachedDbs: 0, failedDbs: 1, scanMs: 15 }
   });
   await flush();
-  assert.match(pane.innerHTML, /已跳过 1 \/ 5/);
+  assert.match(pane.innerHTML, /已跳過 1 \/ 5/);
   assert.match(pane.innerHTML, /ag-ua-kpi/);
 
   // 3. Repeated quota-updated re-renders reuse cached Fiber store instead of re-walking DOM

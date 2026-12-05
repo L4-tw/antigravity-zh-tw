@@ -914,7 +914,7 @@
             const kbd = document.createElement('kbd');
             kbd.className = 'ag-prompt-ghost-kbd';
             kbd.textContent = 'Tab';
-            kbd.title = MODULES.i18n ? '按 Tab 或 → 填入预测输入' : 'Press Tab or → to accept suggestion';
+            kbd.title = MODULES.i18n ? '按 Tab 或 → 填入預測輸入' : 'Press Tab or → to accept suggestion';
             kbd.addEventListener('mousedown', (ev) => {
               ev.preventDefault();
               ev.stopPropagation();

@@ -27,7 +27,7 @@ export const BASE_SPARSE_PATHS = Object.freeze([
 export const FEATURE_GROUPS = Object.freeze({
   theme: {
     id: 'theme',
-    label: 'Codex 风格昼夜主题 (codex-pure-white / codex-dark)',
+    label: 'Codex 風格晝夜佈景主題 (codex-pure-white / codex-dark)',
     configKeys: ['theme'],
     sparsePaths: [
       '/core/styles/00-base.css',
@@ -45,7 +45,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   i18n: {
     id: 'i18n',
-    label: '中文界面本地化 (900+ 词条)',
+    label: '繁體中文介面在地化 (2300+ 詞條)',
     configKeys: ['i18n'],
     sparsePaths: [
       '/core/i18n.json',
@@ -60,7 +60,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   metrics: {
     id: 'metrics',
-    label: '实时会话状态指示、一/二级统计面板与每轮尾部统计',
+    label: '即時工作階段狀態指示、一/二級統計面板與每輪尾部統計',
     configKeys: ['metrics'],
     sparsePaths: [
       '/core/styles/30-telemetry.css',
@@ -92,7 +92,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   fixes: {
     id: 'fixes',
-    label: '设置死锁修复与 Cmd/Ctrl + -/=/0 界面缩放快捷键',
+    label: '設定死鎖修復與 Cmd/Ctrl + -/=/0 介面縮放快速鍵',
     configKeys: ['deadlockHealer', 'zoomShortcuts'],
     sparsePaths: ['/core/runtime/10-guards.js'],
     coreRelPaths: ['runtime/10-guards.js'],
@@ -100,7 +100,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   suggest: {
     id: 'suggest',
-    label: '输入框下一句预测（Ghost Text + Tab 补全，默认关闭）',
+    label: '輸入框下一句預測（Ghost Text + Tab 補全，預設關閉）',
     defaultEnabled: false,
     configKeys: ['promptSuggestions'],
     sparsePaths: [
@@ -117,7 +117,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   activity: {
     id: 'activity',
-    label: '侧栏活动视图（Activity View，⌥⌘U / Ctrl+Alt+U，默认关闭）',
+    label: '側欄活動檢視（Activity View，⌥⌘U / Ctrl+Alt+U，預設關閉）',
     defaultEnabled: false,
     configKeys: ['activityView'],
     sparsePaths: [
@@ -134,7 +134,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   analytics: {
     id: 'analytics',
-    label: '用量与分析（本机和 SSH 主机的用量历史，默认关闭）',
+    label: '用量與分析（本機與 SSH 主機的用量歷史，預設關閉）',
     defaultEnabled: false,
     configKeys: ['usageAnalytics'],
     sparsePaths: [

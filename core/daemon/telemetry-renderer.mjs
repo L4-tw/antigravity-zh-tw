@@ -82,7 +82,7 @@ export function buildInlineTelemetryHtml({
 }) {
   if (telemetryLayout === 'detailed') {
     const inlineCtxHtml = compactedPending
-      ? '<span class="ag-ctx-compacted">Ctx 已压缩</span>'
+      ? '<span class="ag-ctx-compacted">Ctx 已壓縮</span>'
       : `<span>Ctx ${fmtTok(lastCtx)}/${limitKStr} <span class="${ctxClass}">(${ctxPct}%)</span></span>`;
     return (
       statusDotHtml +
@@ -100,7 +100,7 @@ export function buildInlineTelemetryHtml({
 
   const cacheVal = telemetryCacheMode === 'step' ? lastCacheRate : sessionCacheRate;
   const compactCtxHtml = compactedPending
-    ? '<span class="ag-ctx-compacted">Ctx 已压缩</span>'
+    ? '<span class="ag-ctx-compacted">Ctx 已壓縮</span>'
     : `<span>Ctx <span class="${ctxClass}">${ctxPct}%</span></span>`;
 
   return (
@@ -156,7 +156,7 @@ export function buildMetricsTooltipHtml({
     ? 'ag-tt-warn'
     : 'ag-tt-ok';
   const mainTpsVal = streamTpsValid ? streamTps : e2eTps;
-  const speedSub = streamTpsValid ? `端到端 ${e2eTps.toFixed(1)}` : '端到端均值';
+  const speedSub = streamTpsValid ? `端對端 ${e2eTps.toFixed(1)}` : '端對端均值';
   const hasSessionCache = parseFloat(sessionCacheRate) > 0;
   const liveChipClass =
     lastErrorMsg && !compactingNow && !generatingPending && !pendingRetrying
@@ -166,23 +166,23 @@ export function buildMetricsTooltipHtml({
       : '';
   const liveChipText =
     lastErrorMsg && !compactingNow && !generatingPending && !pendingRetrying
-      ? '执行报错'
+      ? '執行錯誤'
       : pendingRetrying
-      ? '重试连接中…'
+      ? '重試連線中…'
       : compactingNow
-      ? '压缩中…'
+      ? '壓縮中…'
       : generatingPending
-      ? '新步执行中…'
+      ? '新步驟執行中…'
       : '';
   const liveChipHtml = `<span class="ag-tt-live-chip${liveChipClass}">${liveChipText}</span>`;
   const ctxBentoValHtml = compactedPending
-    ? '<span class="ag-tt-pill ag-tt-compacted-val">已压缩</span>'
+    ? '<span class="ag-tt-pill ag-tt-compacted-val">已壓縮</span>'
     : `<span class="ag-tt-pill">${ctxPct}%</span>`;
   const ctxBentoSubText = compactedPending
     ? generatingPending
-      ? '新步落盘后刷新'
-      : '下次调用后刷新'
-    : `余 ${fmtTok(remainCtx)} / ${limitKStr}`;
+      ? '新步驟寫入後更新'
+      : '下次呼叫後更新'
+    : `餘 ${fmtTok(remainCtx)} / ${limitKStr}`;
 
   const ctxUsedTargetPct = contextLimitTokens > 0 ? Math.min(100, (last.ctx / contextLimitTokens) * 100) : 0;
   const hasStepWrite = last.cacheWrite > 0;
@@ -195,19 +195,19 @@ export function buildMetricsTooltipHtml({
     ? `<div class="ag-tt-seg ag-tt-c-ctx-new" style="width:${ctxPcts[0]}%"></div><div class="ag-tt-seg ag-tt-c-slate" style="width:${ctxPcts[1]}%"></div><div class="ag-tt-seg ag-tt-c-ctx-cache" style="width:${ctxPcts[2]}%"></div>`
     : `<div class="ag-tt-seg ag-tt-c-ctx-new" style="width:${ctxPcts[0]}%"></div><div class="ag-tt-seg ag-tt-c-ctx-cache" style="width:${ctxPcts[1]}%"></div>`;
   const ctxWriteLeg = hasStepWrite
-    ? `<span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-slate"></span>写缓存 ${fmtNum(last.cacheWrite)}</span>`
+    ? `<span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-slate"></span>寫入快取 ${fmtNum(last.cacheWrite)}</span>`
     : '';
   const ctxBarTopMetaHtml = compactedPending
-    ? `<strong>已完成压缩</strong>${compactSummaryKb > 0 ? ` · 摘要 ${compactSummaryKb} KB` : ''}`
+    ? `<strong>已完成壓縮</strong>${compactSummaryKb > 0 ? ` · 摘要 ${compactSummaryKb} KB` : ''}`
     : `<strong>${fmtNum(last.ctx)}</strong> / ${limitKStr}`;
   const ctxBarLegendHtml = compactedPending
-    ? `<span class="ag-tt-legend-left"><span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-emerald"></span>压缩前 ${fmtNum(last.ctx)} (${ctxPct}%) · 下轮落盘更新精确占比</span></span>`
+    ? `<span class="ag-tt-legend-left"><span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-emerald"></span>壓縮前 ${fmtNum(last.ctx)} (${ctxPct}%) · 下輪寫入後更新精確佔比</span></span>`
     : `<span class="ag-tt-legend-left">
           <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-ctx-new"></span>新增 ${fmtNum(last.inTok)}</span>
           ${ctxWriteLeg}
-          <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-ctx-cache"></span>缓存 ${fmtNum(last.cacheRead)} (${lastCacheRate}%)</span>
+          <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-ctx-cache"></span>快取 ${fmtNum(last.cacheRead)} (${lastCacheRate}%)</span>
         </span>
-        <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-dot-outline"></span>余 ${fmtTok(remainCtx)}</span>`;
+        <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-dot-outline"></span>餘 ${fmtTok(remainCtx)}</span>`;
 
   const durPcts = computeSegPcts([last.ttft, last.stream], 100, 3);
   const stepOutPcts = computeSegPcts([last.thinkTok, last.respTok], 100, 3);
@@ -222,8 +222,8 @@ export function buildMetricsTooltipHtml({
     turnSteps > 1
       ? `<div class="ag-tt-bar-blk ag-tt-none">
           <div class="ag-tt-bar-top">
-            <span class="ag-tt-bar-name">本轮合计（${turnSteps}步 · 耗时 ${turnDur.toFixed(1)}s）</span>
-            <span class="ag-tt-bar-meta">输出 <strong>${fmtNum(turnOut)}</strong></span>
+            <span class="ag-tt-bar-name">本輪合計（${turnSteps}步 · 耗時 ${turnDur.toFixed(1)}s）</span>
+            <span class="ag-tt-bar-meta">輸出 <strong>${fmtNum(turnOut)}</strong></span>
           </div>
           <div class="ag-tt-track">
             <div class="ag-tt-seg ag-tt-c-indigo" style="width:${turnPcts[0]}%"></div>
@@ -232,7 +232,7 @@ export function buildMetricsTooltipHtml({
           <div class="ag-tt-legend">
             <span class="ag-tt-legend-left">
               <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-indigo"></span>思考 ${fmtNum(turnThink)}</span>
-              <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>响应 ${fmtNum(turnResp)}</span>
+              <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>回應 ${fmtNum(turnResp)}</span>
             </span>
           </div>
         </div>`
@@ -242,12 +242,12 @@ export function buildMetricsTooltipHtml({
     ? `<div class="ag-tt-seg ag-tt-c-mist" style="width:${totalInPcts[0]}%"></div><div class="ag-tt-seg ag-tt-c-slate" style="width:${totalInPcts[1]}%"></div><div class="ag-tt-seg ag-tt-c-emerald" style="width:${totalInPcts[2]}%"></div>`
     : `<div class="ag-tt-seg ag-tt-c-mist" style="width:${totalInPcts[0]}%"></div><div class="ag-tt-seg ag-tt-c-emerald" style="width:${totalInPcts[1]}%"></div>`;
   const totalWriteLeg = hasTotalWrite
-    ? `<span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-slate"></span>写缓存 ${fmtTok(totalCacheWrite)}</span>`
+    ? `<span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-slate"></span>寫入快取 ${fmtTok(totalCacheWrite)}</span>`
     : '';
 
   return `<div class="ag-tt-wrap ${ctxLevelClass}">
     <div class="ag-tt-hdr">
-      <span class="ag-tt-hdr-left">本轮最新调用</span>
+      <span class="ag-tt-hdr-left">本輪最新呼叫</span>
       <span class="ag-tt-hdr-right">${liveChipHtml}<span class="ag-tt-gen-chip">Gen #${genIdx}</span></span>
     </div>
     <div class="ag-tt-wait-note" id="ag-tt-wait-note"></div>
@@ -261,12 +261,12 @@ export function buildMetricsTooltipHtml({
         <div class="ag-tt-bento-sub">${speedSub}</div>
       </div>
       <div class="ag-tt-bento-cell">
-        <div class="ag-tt-bento-lbl">上下文窗口</div>
+        <div class="ag-tt-bento-lbl">上下文視窗</div>
         <div class="ag-tt-bento-val-row">${ctxBentoValHtml}</div>
         <div class="ag-tt-bento-sub">${ctxBentoSubText}</div>
       </div>
       <div class="ag-tt-bento-cell">
-        <div class="ag-tt-bento-lbl">累计缓存命中</div>
+        <div class="ag-tt-bento-lbl">累計快取命中</div>
         <div class="ag-tt-bento-val-row">
           <span class="ag-tt-bento-val${hasSessionCache ? ' ag-tt-val-good' : ''}">${sessionCacheRate}%</span>
         </div>
@@ -275,7 +275,7 @@ export function buildMetricsTooltipHtml({
     </div>
     <div class="ag-tt-bar-blk ag-tt-none">
       <div class="ag-tt-bar-top">
-        <span class="ag-tt-bar-name">当前上下文</span>
+        <span class="ag-tt-bar-name">目前上下文</span>
         <span class="ag-tt-bar-meta">${ctxBarTopMetaHtml}</span>
       </div>
       <div class="ag-tt-track">${ctxSegsHtml}</div>
@@ -285,7 +285,7 @@ export function buildMetricsTooltipHtml({
       <div class="ag-tt-grid-2">
         <div class="ag-tt-grid-2-col">
           <div class="ag-tt-bar-top">
-            <span class="ag-tt-bar-name">响应耗时</span>
+            <span class="ag-tt-bar-name">回應耗時</span>
             <span class="ag-tt-bar-meta"><strong>${last.totDur.toFixed(2)}s</strong></span>
           </div>
           <div class="ag-tt-track">
@@ -294,12 +294,12 @@ export function buildMetricsTooltipHtml({
           </div>
           <div class="ag-tt-legend">
             <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-slate"></span>TTFT ${last.ttft.toFixed(2)}s</span>
-            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>流式 ${last.stream.toFixed(2)}s</span>
+            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>串流 ${last.stream.toFixed(2)}s</span>
           </div>
         </div>
         <div class="ag-tt-grid-2-col">
           <div class="ag-tt-bar-top">
-            <span class="ag-tt-bar-name">本步输出</span>
+            <span class="ag-tt-bar-name">本步輸出</span>
             <span class="ag-tt-bar-meta"><strong>${fmtNum(last.outTok)}</strong></span>
           </div>
           <div class="ag-tt-track">
@@ -308,33 +308,33 @@ export function buildMetricsTooltipHtml({
           </div>
           <div class="ag-tt-legend">
             <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-indigo"></span>思考 ${fmtNum(last.thinkTok)}</span>
-            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>正文 ${fmtNum(last.respTok)}</span>
+            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>內文 ${fmtNum(last.respTok)}</span>
           </div>
         </div>
       </div>
       ${turnBarHtml}
       <div class="ag-tt-sec-hdr">
-        <span>当前会话累计</span>
-        <span class="ag-tt-badge-inline">${userStepsCount} 轮提问 / ${validCount} 次有效调用</span>
+        <span>目前工作階段累計</span>
+        <span class="ag-tt-badge-inline">${userStepsCount} 輪提問 / ${validCount} 次有效呼叫</span>
       </div>
       <div class="ag-tt-bar-blk">
         <div class="ag-tt-bar-top">
-          <span class="ag-tt-bar-name">累计输入量</span>
-          <span class="ag-tt-bar-meta">总 <strong>${fmtTok(totalPrompt)}</strong> · 命中率 ${sessionCacheRate}%</span>
+          <span class="ag-tt-bar-name">累計輸入量</span>
+          <span class="ag-tt-bar-meta">總 <strong>${fmtTok(totalPrompt)}</strong> · 命中率 ${sessionCacheRate}%</span>
         </div>
         <div class="ag-tt-track">${totalInSegsHtml}</div>
         <div class="ag-tt-legend">
           <span class="ag-tt-legend-left">
             <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-mist"></span>新增 ${fmtTok(totalIn)}</span>
             ${totalWriteLeg}
-            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-emerald"></span>缓存读取 ${fmtTok(totalCache)}</span>
+            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-emerald"></span>快取讀取 ${fmtTok(totalCache)}</span>
           </span>
         </div>
       </div>
       <div class="ag-tt-bar-blk ag-tt-none">
         <div class="ag-tt-bar-top">
-          <span class="ag-tt-bar-name">累计输出量</span>
-          <span class="ag-tt-bar-meta">总计 <strong>${fmtTok(totalOut)}</strong></span>
+          <span class="ag-tt-bar-name">累計輸出量</span>
+          <span class="ag-tt-bar-meta">總計 <strong>${fmtTok(totalOut)}</strong></span>
         </div>
         <div class="ag-tt-track">
           <div class="ag-tt-seg ag-tt-c-indigo" style="width:${totalOutPcts[0]}%"></div>
@@ -342,16 +342,16 @@ export function buildMetricsTooltipHtml({
         </div>
         <div class="ag-tt-legend">
           <span class="ag-tt-legend-left">
-            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-indigo"></span>思考链 ${fmtTok(totalThink)}</span>
-            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>正文/工具 ${fmtTok(totalResp)}</span>
+            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-indigo"></span>思考鏈 ${fmtTok(totalThink)}</span>
+            <span class="ag-tt-leg"><span class="ag-tt-dot ag-tt-c-brand"></span>內文/工具 ${fmtTok(totalResp)}</span>
           </span>
         </div>
       </div>
     </div>
     <div class="ag-tt-footer">
-      <span class="ag-tt-footer-summary">${userStepsCount} 轮 · ${validCount} 次 · 耗时 ${last.totDur.toFixed(2)}s</span>
+      <span class="ag-tt-footer-summary">${userStepsCount} 輪 · ${validCount} 次 · 耗時 ${last.totDur.toFixed(2)}s</span>
       <button type="button" class="ag-tt-btn-toggle" data-ag-tt-toggle="1">
-        <span>展开明细</span>
+        <span>展開明細</span>
         <svg class="ag-tt-chevron" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
       </button>
     </div>
@@ -479,7 +479,7 @@ export function buildTurnSummaries(valid, userStepIdxs, manualLim, fallbackLim) 
       `<span>Cache ${cacheRate}</span>`
     ].join('');
 
-    const badgeTitle = `Ctx ${ctxStr}/${limitStr} (${ctxPct}%) · ${gens.length} 步 · 耗时 ${totDurSum.toFixed(1)}s`;
+    const badgeTitle = `Ctx ${ctxStr}/${limitStr} (${ctxPct}%) · ${gens.length} 步 · 耗時 ${totDurSum.toFixed(1)}s`;
 
     turns.push({
       turnIndex: k >= 0 ? k + 1 : 0,

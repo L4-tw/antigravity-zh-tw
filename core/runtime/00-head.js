@@ -48,7 +48,7 @@
     {
       inputBoxId: 'antigravity.agentSidePanelInputBox',
       branchPillInBox:
-        '[data-testid="branch-pill-trigger"], [data-testid="project-branch-picker"], [data-testid="project-selector-trigger"], [data-testid="location-selector-trigger"], [aria-label^="Select project"], [aria-label^="选择项目"]',
+        '[data-testid="branch-pill-trigger"], [data-testid="project-branch-picker"], [data-testid="project-selector-trigger"], [data-testid="location-selector-trigger"], [aria-label^="Select project"], [aria-label^="選擇專案"]',
       homeGreeting: '[data-testid="home-greeting"], [data-testid="home-splash-content"]',
       excludeI18n: DEFAULT_EXCLUDE_I18N
     },

@@ -182,7 +182,7 @@ test('buildInlineTelemetryHtml renders Codex compact layout by default and detai
     sessionCacheRate: '90.7'
   });
   assert.ok(detailedHtml.includes('TTFT 1.4s'));
-  assert.ok(detailedHtml.includes('Ctx 已压缩'));
+  assert.ok(detailedHtml.includes('Ctx 已壓縮'));
   assert.ok(detailedHtml.includes('Out 1.5k'));
 });
 

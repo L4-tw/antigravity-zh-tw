@@ -875,7 +875,7 @@ test('Split-screen conversations mount independent telemetry pills, watch both c
   const draftPill = draftPane.inputBox.querySelector('.ag-live-metrics-pill');
   assert.ok(draftPill, 'draft split pane should still mount its own status pill');
   assert.equal(draftPill.id, 'ag-live-metrics-pill-1');
-  assert.ok(draftPill.querySelector('.ag-live-metrics-text').innerHTML.includes('就绪'));
+  assert.ok(draftPill.querySelector('.ag-live-metrics-text').innerHTML.includes('就緒'));
   assert.equal(pillB.querySelector('.ag-live-metrics-text').getAttribute('data-ag-raw-html'), htmlB);
 });
 

@@ -47,10 +47,10 @@
     return String(raw || '')
       .trim()
       .replace(/^(?:Select model|Model(?:\s+selector)?)(?:,\s*current)?:\s*/i, '')
-      .replace(/^模型(?:选择器)?(?:[，,]\s*当前)?[：:]\s*/, '')
+      .replace(/^模型(?:選擇器)?(?:[，,]\s*目前)?[：:]\s*/, '')
       .replace(/,\s*(?:Model\s+cannot\s+be\s+changed|Cannot\s+be\s+changed|Disabled|Locked)[\s\S]*$/i, '')
       .replace(
-        /\s*[（(]\s*(?:Model\s+cannot\s+be\s+changed|Cannot\s+be\s+changed|智能体运行期间无法切换模型|会话中途无法更改)[^）)]*[）)]\s*$/i,
+        /\s*[（(]\s*(?:Model\s+cannot\s+be\s+changed|Cannot\s+be\s+changed|代理執行期間無法切換模型|會話中途無法更改)[^）)]*[）)]\s*$/i,
         ''
       )
       .trim();
@@ -98,7 +98,7 @@
     const execCase = hasProvider ? String(live.execCase || '') : '';
     const loadingText = liveUsable ? String(live.loadingText || '').trim() : '';
     const loadingRetryMatch = loadingText
-      ? loadingText.match(/(?:retrying|Model unavailable|attempt\s*\d+\/\d+|重试|暂不可用|不可用).*$/i)
+      ? loadingText.match(/(?:retrying|Model unavailable|attempt\s*\d+\/\d+|重試|暫不可用|不可用).*$/i)
       : null;
     const stopBtnActive = Boolean(liveUsable && live.stopBtnActive);
 
@@ -145,10 +145,10 @@
     const unconnDurSec = Math.max(0, Math.floor(Number(unconnSec) || 0));
     const waitDurSec = Math.max(0, Math.floor(Number(waitSec) || 0));
 
-    const offlineProblem = !navigatorOnline ? '当前网络已断开（离线），无法连接到模型服务' : '';
+    const offlineProblem = !navigatorOnline ? '目前網路已斷開（離線），無法連線到模型服務' : '';
     const unconnProblem =
       isStreamUnconnected && unconnDurSec >= cfg.UNCONN_ERROR_SEC
-        ? '会话流未连接或重连超时（已等待 ' + fmtWaitDuration(unconnDurSec) + '）'
+        ? '會話流未連線或重連逾時（已等待 ' + fmtWaitDuration(unconnDurSec) + '）'
         : '';
     const unconnSlow = Boolean(
       isStreamUnconnected && unconnDurSec >= cfg.UNCONN_WARN_SEC && unconnDurSec < cfg.UNCONN_ERROR_SEC
@@ -165,7 +165,7 @@
       hbMs > 0 &&
       now - hbMs > cfg.HEARTBEAT_STALE_MS &&
       (visMs === 0 || now - visMs >= cfg.VISIBLE_GRACE_MS)
-        ? '后台统计服务响应超时（超过 ' + fmtWaitDuration((now - hbMs) / 1000) + ' 未收到心跳）'
+        ? '背景統計服務響應逾時（超過 ' + fmtWaitDuration((now - hbMs) / 1000) + ' 未收到心跳）'
         : '';
 
     const curModelDisplay = _formatDisplayModelLabel(curModel);
@@ -190,107 +190,107 @@
 
     let chipText = '';
     let chipClass = '';
-    let dotTitle = '会话状态：就绪';
+    let dotTitle = '會話狀態：就緒';
     let noteHtml = '';
     let noteClass = '';
 
     if (visualState === 'error') {
-      const errDetail = hardErrMsg || daemonProblem || '请求或连接出现异常';
+      const errDetail = hardErrMsg || daemonProblem || '請求或連接出現異常';
       chipClass = 'is-error';
       if (offlineProblem) {
-        chipText = '网络离线';
+        chipText = '網路離線';
       } else if (unconnProblem) {
-        chipText = '未连接 · ' + fmtWaitDuration(unconnDurSec);
+        chipText = '未連線 · ' + fmtWaitDuration(unconnDurSec);
       } else if (apiErrMsg) {
-        chipText = '执行报错';
+        chipText = '執行報錯';
       } else {
-        chipText = '后台断连';
+        chipText = '背景斷連';
       }
-      dotTitle = '会话状态：异常 · ' + errDetail;
+      dotTitle = '會話狀態：異常 · ' + errDetail;
       noteClass = 'is-visible is-error';
-      noteHtml = '<strong>连接 / 执行异常</strong><br/>' + escapeStatusHtml(errDetail);
+      noteHtml = '<strong>連線 / 執行異常</strong><br/>' + escapeStatusHtml(errDetail);
     } else if (visualState === 'slow') {
       chipClass = 'is-slow';
       if (unconnSlow) {
-        chipText = '重连中 · ' + fmtWaitDuration(unconnDurSec);
-        dotTitle = '会话状态：等待或重试 · 正在建立会话流连接（已等待 ' + fmtWaitDuration(unconnDurSec) + '）';
+        chipText = '重連中 · ' + fmtWaitDuration(unconnDurSec);
+        dotTitle = '會話狀態：等待或重試 · 正在建立會話流連線（已等待 ' + fmtWaitDuration(unconnDurSec) + '）';
         noteClass = 'is-visible';
         noteHtml =
-          '<strong>会话连接中 (' +
+          '<strong>會話連線中 (' +
           escapeStatusHtml(fmtWaitDuration(unconnDurSec)) +
-          ')</strong><br/>当前窗口暂未完成数据流同步；若网络受限将转为红灯脉冲提示。';
+          ')</strong><br/>目前視窗暫未完成資料流同步；若網路受限將轉為紅燈脈衝提示。';
       } else if (isRetrying) {
         const retryBrief =
           (loadingRetryMatch && loadingRetryMatch[0]) ||
           (st && st.retryReason) ||
           (live && live.execAttempt && live.execMaxAttempts
-            ? '正在重试连接 (attempt ' + live.execAttempt + '/' + live.execMaxAttempts + ')'
-            : '正在自动重试模型连接');
+            ? '正在重試連線 (attempt ' + live.execAttempt + '/' + live.execMaxAttempts + ')'
+            : '正在自動重試模型連線');
         let countdownSuffix = '';
         if (hasProvider && live.execRetryAtMs && live.execRetryAtMs > now) {
           const leftSec = Math.max(1, Math.ceil((live.execRetryAtMs - now) / 1000));
           countdownSuffix = ' · ' + leftSec + 's';
         }
-        chipText = '重试连接中' + countdownSuffix;
-        dotTitle = '会话状态：等待或重试 · ' + retryBrief;
+        chipText = '重試連線中' + countdownSuffix;
+        dotTitle = '會話狀態：等待或重試 · ' + retryBrief;
         noteClass = 'is-visible';
-        noteHtml = '<strong>模型自动重试中</strong><br/>' + escapeStatusHtml(retryBrief);
+        noteHtml = '<strong>模型自動重試中</strong><br/>' + escapeStatusHtml(retryBrief);
       } else {
         const waitStr = fmtWaitDuration(waitDurSec);
         if (effKind === 'compact') {
-          chipText = '压缩中 · ' + waitStr;
-          dotTitle = '会话状态：等待或重试 · 上下文压缩中（已等待 ' + waitStr + '）';
+          chipText = '壓縮中 · ' + waitStr;
+          dotTitle = '會話狀態：等待或重試 · 上下文壓縮中（已等待 ' + waitStr + '）';
           noteClass = 'is-visible';
           noteHtml =
-            '<strong>正在执行 /compact 上下文压缩（' +
+            '<strong>正在執行 /compact 上下文壓縮（' +
             escapeStatusHtml(waitStr) +
             '）</strong>' +
             (modelSwitched
-              ? '<br/>检测到模型已从 <code>' +
+              ? '<br/>檢測到模型已從 <code>' +
                 escapeStatusHtml(lastModelDisplay) +
-                '</code> 切换为 <code>' +
+                '</code> 切換為 <code>' +
                 escapeStatusHtml(curModelDisplay) +
-                '</code>，无法复用原 KV 缓存，全量重算耗时较长属正常现象。建议下次保持原模型压缩后再切换模型。'
-              : '<br/>系统正在汇总长对话历史，生成检查点后将自动恢复蓝色常亮。');
+                '</code>，無法複用原 KV 快取，全量重算耗時較長屬正常現象。建議下次保持原模型壓縮後再切換模型。'
+              : '<br/>系統正在彙總長對話歷史，生成檢查點後將自動恢復藍色常亮。');
         } else if (effKind === 'tool') {
           chipText = '工具等待 · ' + waitStr;
-          dotTitle = '会话状态：等待或重试 · 工具执行等待中（已等待 ' + waitStr + '）';
+          dotTitle = '會話狀態：等待或重試 · 工具執行等待中（已等待 ' + waitStr + '）';
           noteClass = 'is-visible';
           noteHtml =
-            '<strong>工具步执行等待中（' +
+            '<strong>工具步執行等待中（' +
             escapeStatusHtml(waitStr) +
-            '）</strong><br/>本地命令、文件检索或子任务尚未返回结果，请稍候。';
+            '）</strong><br/>本機命令、檔案檢索或子任務尚未返回結果，請稍候。';
         } else {
           chipText = '首字等待 · ' + waitStr;
-          dotTitle = '会话状态：等待或重试 · 等待模型响应（已等待 ' + waitStr + '）';
+          dotTitle = '會話狀態：等待或重試 · 等待模型響應（已等待 ' + waitStr + '）';
           noteClass = 'is-visible';
           noteHtml =
-            '<strong>等待模型首字输出（' +
+            '<strong>等待模型首字輸出（' +
             escapeStatusHtml(waitStr) +
             '）</strong>' +
             (modelSwitched
-              ? '<br/>模型已切换为 <code>' +
+              ? '<br/>模型已切換為 <code>' +
                 escapeStatusHtml(curModelDisplay) +
                 '</code>（原 <code>' +
                 escapeStatusHtml(lastModelDisplay) +
-                '</code>），当前正在冷启动预填充上下文，完成后即可恢复高速输出。'
-              : '<br/>长上下文预填充或后端排队耗时较长，连接仍处于激活状态。');
+                '</code>），目前正在冷啟動預填充上下文，完成後即可恢復高速輸出。'
+              : '<br/>長上下文預填充或後端排隊耗時較長，連線仍處於啟用狀態。');
         }
       }
     } else if (visualState === 'running') {
       if (effKind === 'compact') {
-        chipText = '正在压缩...';
-        dotTitle = '会话状态：执行中 · 正在压缩上下文历史';
+        chipText = '正在壓縮...';
+        dotTitle = '會話狀態：執行中 · 正在壓縮上下文歷史';
       } else if (effKind === 'tool') {
-        chipText = '工具执行中...';
-        dotTitle = '会话状态：执行中 · 正在执行工具调用';
+        chipText = '工具執行中...';
+        dotTitle = '會話狀態：執行中 · 正在執行工具呼叫';
       } else {
-        chipText = '新步执行中...';
-        dotTitle = '会话状态：执行中 · 模型推理与输出中';
+        chipText = '新步執行中...';
+        dotTitle = '會話狀態：執行中 · 模型推理與輸出中';
       }
     } else {
       chipText = '';
-      dotTitle = '会话状态：就绪';
+      dotTitle = '會話狀態：就緒';
     }
 
     return {

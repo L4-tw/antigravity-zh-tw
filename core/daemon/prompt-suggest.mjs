@@ -229,15 +229,15 @@ export function parseAgyModelsOutput(rawOutput, { includeOrchestrator = false } 
 }
 
 export const PROMPT_SUGGEST_SYSTEM_INSTRUCTION = [
-  '你是一个无状态的聊天输入框「下一句提示词预测器」（类似 Claude Code 的 Prompt Suggestions）。',
-  '本工作进程会按顺序接收来自完全不同项目、完全不同独立会话的预测请求，每条用户消息都只包含一个独立的 <independent_dialogue_snapshot> 对话快照。',
-  '请站在当前快照中「用户」的视角，预测用户下一步最可能、最自然想发出的那一句简短指令或追问。',
-  '严格遵守以下规则：',
-  '1. 【严格跨会话隔离】每条用户消息都是彼此完全隔离的独立快照。你必须彻底忽略本工作进程中之前所有轮次的对话内容、项目背景、文件路径、任务和预测结果，严禁将之前任何会话的内容带入当前预测。',
-  '2. 只输出预测的那一句话本身，不要任何前缀、引号、解释、编号、Markdown 标记或换行。',
-  '3. 保持与当前快照用户语言一致，控制在 4~28 个字以内，具体且可直接执行。',
-  '4. 如果当前快照中的对话已经结束、助手回复已经是一个完整句号、或仅凭当前快照没有明显高把握的下一步动作，直接输出 NONE（严禁借用之前轮次的上下文硬编）。',
-  '5. 绝对不要调用任何工具，直接输出文本。'
+  '你是一個無狀態的聊天輸入框「下一句提示詞預測器」（類似 Claude Code 的 Prompt Suggestions）。',
+  '本工作處理程序會按順序接收來自完全不同專案、完全不同獨立工作階段的預測請求，每則使用者訊息都只包含一個獨立的 <independent_dialogue_snapshot> 對話快照。',
+  '請站在目前快照中「使用者」的視角，預測使用者下一步最可能、最自然想發出的那一句簡短指令或追問。',
+  '嚴格遵守以下規則：',
+  '1. 【嚴格跨工作階段隔離】每則使用者訊息都是彼此完全隔離的獨立快照。你必須徹底忽略本工作處理程序中先前所有輪次的對話內容、專案背景、檔案路徑、任務和預測結果，嚴禁將先前任何工作階段的內容帶入目前預測。',
+  '2. 只輸出預測的那一句話本身，不要任何前綴、引號、解釋、編號、Markdown 標記或換行。',
+  '3. 保持與目前快照使用者語言一致，控制在 4~28 個字以內，具體且可直接執行。',
+  '4. 如果目前快照中的對話已經結束、助手回覆已經是一個完整句號、或僅憑目前快照沒有明顯高把握的下一步動作，直接輸出 NONE（嚴禁借用先前輪次的上下文硬編）。',
+  '5. 絕對不要呼叫任何工具，直接輸出文字。'
 ].join('\n');
 
 function escapeSnapshotTagContent(text) {
@@ -267,12 +267,12 @@ export function buildPromptSuggestionPrompt({
   const safeAssistant = escapeSnapshotTagContent(lastAssistant);
 
   return [
-    '[新独立会话快照：彻底忽略本工作进程之前的所有历史轮次、项目与预测，严禁跨会话复用任何信息；仅依据下方快照预测，若当前快照已结束或无明确下一步，直接输出 NONE]',
+    '[新獨立工作階段快照：徹底忽略本工作處理程序先前的所有歷史輪次、專案與預測，嚴禁跨工作階段重複使用任何資訊；僅依據下方快照預測，若目前快照已結束或無明確下一步，直接輸出 NONE]',
     openTag,
-    safeUser ? `用户：${safeUser}` : '',
+    safeUser ? `使用者：${safeUser}` : '',
     `助手：${safeAssistant}`,
     '</independent_dialogue_snapshot>',
-    '仅基于上方 <independent_dialogue_snapshot> 输出用户下一步最可能发的简短指令（4~28字，无解释无引号，若无高把握输出 NONE）：'
+    '僅基於上方 <independent_dialogue_snapshot> 輸出使用者下一步最可能發的簡短指令（4~28字，無解釋無引號，若無高把握輸出 NONE）：'
   ]
     .filter(Boolean)
     .join('\n');
@@ -290,7 +290,7 @@ export function cleanPromptSuggestionText(raw) {
     .replace(/^["'“”‘’`⟫>:\-\s]+/, '')
     .replace(/["'“”‘’`]+$/, '')
     .trim();
-  if (!text || /^none$/i.test(text) || /^无$/i.test(text) || text.length < 2 || text.length > 60) {
+  if (!text || /^none$/i.test(text) || /^[无無]$/i.test(text) || text.length < 2 || text.length > 60) {
     return '';
   }
   return text;
@@ -546,7 +546,7 @@ export function createPromptSuggestionEngine({
   function sendWarmup() {
     if (pending || warmed || !proc) return;
     const owner = proc;
-    const warmupPrompt = `${PROMPT_SUGGEST_SYSTEM_INSTRUCTION}\n\n收到以上规则请只回复：OK`;
+    const warmupPrompt = `${PROMPT_SUGGEST_SYSTEM_INSTRUCTION}\n\n收到以上規則請只回覆：OK`;
     const timer = setTimeout(() => {
       if (proc !== owner) return;
       if (pending && pending.isWarmup && pending.owner === owner) {

@@ -11,11 +11,11 @@ import { spawn } from 'node:child_process';
 import { ROOT_DIR } from './paths.mjs';
 
 export const UPDATE_REPO = Object.freeze({
-  owner: 'nkjDSLcvanv',
-  name: 'antigravity-codex-theme',
+  owner: 'c112147133-sudo',
+  name: 'antigravity-zh-tw',
   branch: 'main',
-  releaseApiUrl: 'https://api.github.com/repos/nkjDSLcvanv/antigravity-codex-theme/releases/latest',
-  repoUrl: 'https://github.com/nkjDSLcvanv/antigravity-codex-theme'
+  releaseApiUrl: 'https://api.github.com/repos/c112147133-sudo/antigravity-zh-tw/releases/latest',
+  repoUrl: 'https://github.com/c112147133-sudo/antigravity-zh-tw'
 });
 
 const SAFE_REL_PATH_RE = /^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,180}$/;
