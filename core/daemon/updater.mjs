@@ -11,11 +11,11 @@ import { spawn } from 'node:child_process';
 import { ROOT_DIR } from './paths.mjs';
 
 export const UPDATE_REPO = Object.freeze({
-  owner: 'c112147133-sudo',
+  owner: 'L4-tw',
   name: 'antigravity-zh-tw',
   branch: 'main',
-  releaseApiUrl: 'https://api.github.com/repos/c112147133-sudo/antigravity-zh-tw/releases/latest',
-  repoUrl: 'https://github.com/c112147133-sudo/antigravity-zh-tw'
+  releaseApiUrl: 'https://api.github.com/repos/L4-tw/antigravity-zh-tw/releases/latest',
+  repoUrl: 'https://github.com/L4-tw/antigravity-zh-tw'
 });
 
 const SAFE_REL_PATH_RE = /^[a-zA-Z0-9][a-zA-Z0-9._/-]{0,180}$/;

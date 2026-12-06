@@ -661,7 +661,7 @@ test('updater validates semver/paths, verifies SHA-256, backs up core/, and pres
       targetDir: tmpDir,
       fetchJson: async (url) => {
         if (url.includes('manifest.json')) return remoteManifest;
-        return { tag_name: 'v1.2.2', html_url: 'https://github.com/c112147133-sudo/antigravity-zh-tw/releases/tag/v1.2.2' };
+        return { tag_name: 'v1.2.2', html_url: 'https://github.com/L4-tw/antigravity-zh-tw/releases/tag/v1.2.2' };
       }
     });
     assert.equal(chk.ok, true);
@@ -710,7 +710,7 @@ test('updater validates semver/paths, verifies SHA-256, backs up core/, and pres
             files: { 'daemon.mjs': { sha256: oldHash, bytes: oldContent.length } }
           };
         }
-        return { tag_name: 'v1.2.2', html_url: 'https://github.com/c112147133-sudo/antigravity-zh-tw/releases/tag/v1.2.2' };
+        return { tag_name: 'v1.2.2', html_url: 'https://github.com/L4-tw/antigravity-zh-tw/releases/tag/v1.2.2' };
       }
     });
     assert.equal(staleCdnChk.ok, true);

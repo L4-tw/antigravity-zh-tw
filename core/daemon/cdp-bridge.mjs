@@ -20,7 +20,7 @@ import { ROOT_DIR, scanUserInstalledFonts } from './paths.mjs';
 import { createCdpRelaunchController } from './cdp-relaunch.mjs';
 
 export const ALLOWED_EXTERNAL_LINKS = Object.freeze({
-  github: 'https://github.com/c112147133-sudo/antigravity-zh-tw'
+  github: 'https://github.com/L4-tw/antigravity-zh-tw'
 });
 
 export function openAllowlistedExternalLink(key, { execFileFn = execFile, platform = process.platform } = {}) {

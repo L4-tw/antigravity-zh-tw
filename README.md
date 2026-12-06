@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/c112147133-sudo/antigravity-zh-tw/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/c112147133-sudo/antigravity-zh-tw/ci.yml?branch=main&label=CI&labelColor=363636&logo=githubactions&logoColor=white" alt="CI"></a>
+  <a href="https://github.com/L4-tw/antigravity-zh-tw/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/L4-tw/antigravity-zh-tw/ci.yml?branch=main&label=CI&labelColor=363636&logo=githubactions&logoColor=white" alt="CI"></a>
   <img src="https://img.shields.io/static/v1?label=Antigravity&message=2.30.x%20~%202.38.0%2B&color=2B7FFF&labelColor=363636" alt="Antigravity 2.30.x ~ 2.38.0+">
   <img src="https://img.shields.io/static/v1?label=Node.js&message=%3E%3D%2022.13.0&color=339933&labelColor=363636&logo=nodedotjs&logoColor=white" alt="Node.js >= 22.13.0">
   <img src="https://img.shields.io/static/v1?label=platform&message=Windows%20%C2%B7%20macOS%20%C2%B7%20Linux&color=4B5563&labelColor=363636" alt="Windows · macOS · Linux">
@@ -57,7 +57,7 @@
 
 1. 點選本倉庫右上角 **Code → Download ZIP** 解壓縮，或執行：
    ```bash
-   git clone https://github.com/c112147133-sudo/antigravity-zh-tw.git
+   git clone https://github.com/L4-tw/antigravity-zh-tw.git
    ```
 2. 進入資料夾，直接**雙擊執行 `install_tw.bat`**（不需系統管理員權限，路徑含中文字元亦可正常執行）。
 3. 腳本會自動檢查 Node.js 版本（若未安裝或版本過舊，會詢問是否透過 Windows 內建 `winget` 一鍵安裝 LTS 版），接著依序建置清單、安裝常駐服務、執行 `doctor` 健康檢查並驗證目前視窗。
@@ -72,7 +72,7 @@
 ### macOS / Linux（或 Windows 命令列）安裝
 
 ```bash
-git clone https://github.com/c112147133-sudo/antigravity-zh-tw.git
+git clone https://github.com/L4-tw/antigravity-zh-tw.git
 cd antigravity-zh-tw
 node install.mjs install
 node --disable-warning=ExperimentalWarning install.mjs doctor
@@ -82,7 +82,7 @@ node --disable-warning=ExperimentalWarning install.mjs doctor
 
 將下方提示詞直接貼給 Antigravity、Claude Code、Codex 或 Cursor：
 
-> 請讀取 `https://github.com/c112147133-sudo/antigravity-zh-tw.git`，使用 `git clone --depth=1 --filter=blob:none --sparse` 拉取核心檔案（參考倉庫內的 `SKILL.md`，跳過 `assets/` 與 `tests/`；如需只安裝部分功能可追加 `--only` 參數），執行 `node install.mjs install`、`node --disable-warning=ExperimentalWarning install.mjs doctor` 與 `verify` 完成安裝並確認即時注入正常。
+> 請讀取 `https://github.com/L4-tw/antigravity-zh-tw.git`，使用 `git clone --depth=1 --filter=blob:none --sparse` 拉取核心檔案（參考倉庫內的 `SKILL.md`，跳過 `assets/` 與 `tests/`；如需只安裝部分功能可追加 `--only` 參數），執行 `node install.mjs install`、`node --disable-warning=ExperimentalWarning install.mjs doctor` 與 `verify` 完成安裝並確認即時注入正常。
 
 ---
 

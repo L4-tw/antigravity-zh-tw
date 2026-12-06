@@ -42,7 +42,7 @@ Users can install all features or only the modules they request:
 
 ### Fast Sparse Clone (Recommended for AI Agents — skips `assets/` screenshots & `tests/`)
 ```bash
-git clone --depth=1 --filter=blob:none --sparse https://github.com/c112147133-sudo/antigravity-zh-tw.git
+git clone --depth=1 --filter=blob:none --sparse https://github.com/L4-tw/antigravity-zh-tw.git
 cd antigravity-zh-tw
 git sparse-checkout set core user
 ```
